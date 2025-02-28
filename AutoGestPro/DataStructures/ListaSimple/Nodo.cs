@@ -6,12 +6,12 @@ namespace AutoGestPro.DataStructures.ListaSimple
         public T Data { get; set; }
 
         // Propiedad Sig: referencia al siguiente nodo en la lista 
-        public Nodo<T> Sig { get; set; }
+        public Nodo<T>? Sig { get; set; }
 
         public Nodo(T data)
         {
             Data = data;   
-            Sig = null;    
+            Sig = null; // POr defecto, el nodo no tiene un siguiente nodo
         }
     }
 }

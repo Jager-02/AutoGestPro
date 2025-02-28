@@ -16,5 +16,10 @@ namespace AutoGestPro.Models
             Detalles = detalles;
             Costo = costo;
         }
+
+        public override string ToString()
+        {
+            return "ID: " + ID + " - ID Repuesto: " + Id_Repuesto + " - ID Vehiculo: " + Id_Vehiculo + " - Detalles: " + Detalles + " - Costo: " + Costo;
+        }
     }
 }

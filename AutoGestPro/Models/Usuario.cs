@@ -16,5 +16,11 @@ namespace AutoGestPro.Models
             Correo = correo;
             this.contrsenia = contrsenia;
         }
+
+        // Sobrescribir ToString() para mostrar los datos del usuario
+        public override string ToString()
+        {
+            return $"ID: {ID}\nNombres: {Nombres}\nApellidos: {Apellidos}\nCorreo: {Correo}\nContraseña: {contrsenia}";
+        }
     }
 }

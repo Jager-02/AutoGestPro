@@ -12,5 +12,10 @@ namespace AutoGestPro.Models
             ID_Orden = idOrden;
             Total = total;
         }
+
+        public override string ToString()
+        {
+            return "ID: " + ID + " - ID Orden: " + ID_Orden + " - Total: " + Total;
+        }
     }
 }

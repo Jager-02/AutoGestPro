@@ -12,10 +12,10 @@ namespace AutoGestPro.DataStructures.ListaCircular
             head = null;
         }
 
-        public void Insertar(int id, string nombreLocal, string nombrePropietario, string direccion)
+        public void Insertar(int id, string repuestoName, string detalles, string costo)
         {
             Node* nuevoNodo = (Node*)Marshal.AllocHGlobal(sizeof(Node));
-            *nuevoNodo = new Node(id, nombreLocal, nombrePropietario, direccion);
+            *nuevoNodo = new Node(id, repuestoName, detalles, costo);
 
             if (head == null)
             {

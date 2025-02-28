@@ -6,7 +6,7 @@ namespace AutoGestPro.DataStructures.ListaSimple
     public class ListaSimple<T>
     {
         // Propiedad privada que mantiene el primer nodo de la lista
-        private Nodo<T> cabeza;
+        private Nodo<T>? cabeza;
 
 
         // Constructor de la lista simple
@@ -50,7 +50,7 @@ namespace AutoGestPro.DataStructures.ListaSimple
             if (cabeza == null) return;
 
             // Si el nodo a eliminar es la cabeza de la lista, movemos la cabeza al siguiente nodo
-            if (cabeza.Data.Equals(data))
+            if (cabeza.Data!.Equals(data))
             {
                 cabeza = cabeza.Sig;
                 return;
@@ -58,7 +58,7 @@ namespace AutoGestPro.DataStructures.ListaSimple
 
             // Si el nodo a eliminar no es la cabeza, buscamos el nodo con el dato
             Nodo<T> actual = cabeza;
-            while (actual.Sig != null && !actual.Sig.Data.Equals(data))
+            while (actual.Sig != null && !actual.Sig.Data!.Equals(data))
             {
                 actual = actual.Sig;  // Avanzamos al siguiente nodo
             }
@@ -74,7 +74,7 @@ namespace AutoGestPro.DataStructures.ListaSimple
         public void Imprimir()
         {
             // Comenzamos desde la cabeza de la lista
-            Nodo<T> temp = cabeza;
+            Nodo<T>? temp = cabeza;
             while (temp != null)
             {
                 // Imprimimos el dato del nodo actual
