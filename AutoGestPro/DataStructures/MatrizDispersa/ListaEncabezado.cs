@@ -3,124 +3,121 @@ using System.Runtime.InteropServices;
 
 namespace AutoGestPro.DataStructures.MatrizDispersa
 {
-    public unsafe class ListaEncabezado<T> where T : unmanaged
+    /// <summary>
+    /// Lista doblemente enlazada de encabezados (para filas o columnas).
+    /// Usa NodeEncabezado* en modo unsafe.
+    /// </summary>
+    public unsafe class ListaEncabezado
     {
-        public NodoEncabezado<int>* primero; // Apunta al primer nodo de la lista
-        public NodoEncabezado<int>* ultimo;  // Apunta al último nodo de la lista
-        public string tipo;                  // Tipo de la lista (por ejemplo, "Lista de Enteros")
-        public int size;                     // Tamaño actual de la lista (número de nodos)
+        public NodeEncabezado* primero;
+        public NodeEncabezado* ultimo;
+        public int size;
 
-        // Constructor que inicializa la lista vacía y asigna el tipo
+        private string tipo;  // "Fila" o "Columna"
+
         public ListaEncabezado(string tipo)
         {
-            primero = null; // Lista vacía al inicio
-            ultimo = null;  // Lista vacía al inicio
-            this.tipo = tipo; // Asigna el tipo de lista
-            size = 0; // La lista comienza con tamaño 0
+            this.tipo = tipo;
+            primero = null;
+            ultimo = null;
+            size = 0;
         }
 
-        // Método para insertar un nuevo nodo con un ID en la lista
+        /// <summary>
+        /// Inserta un nuevo encabezado con ID 'id' en orden ascendente.
+        /// </summary>
         public void insertar_nodoEncabezado(int id)
         {
-            // Crear un nuevo nodo de tipo NodoEncabezado en la memoria
-            NodoEncabezado<int>* nuevo = (NodoEncabezado<int>*)Marshal.AllocHGlobal(sizeof(NodoEncabezado<int>));
-            if (nuevo == null) throw new InvalidOperationException("No se pudo asignar memoria para el nuevo nodo.");
+            NodeEncabezado* nuevo = (NodeEncabezado*)Marshal.AllocHGlobal(sizeof(NodeEncabezado));
+            nuevo->id = id;
+            nuevo->siguiente = null;
+            nuevo->anterior = null;
+            nuevo->acceso = null;
+            size++;
 
-            // Asignar valores iniciales al nuevo nodo
-            nuevo->id = id;         // Asigna el ID al nodo
-            nuevo->siguiente = null; // Inicializa el puntero siguiente a null
-            nuevo->anterior = null;  // Inicializa el puntero anterior a null
-            nuevo->acceso = null;    // Inicializa el puntero acceso a null
-
-            size++; // Incrementa el tamaño de la lista
-
-            // Si la lista está vacía, el nuevo nodo es tanto el primero como el último
             if (primero == null)
             {
-                primero = nuevo; // El primer nodo es el nuevo
-                ultimo = nuevo;  // El último nodo también es el nuevo
+                primero = nuevo;
+                ultimo = nuevo;
             }
             else
             {
-                // Insertar el nodo de manera ordenada
-                if (nuevo->id < primero->id) // Si el ID es menor que el primero
+                // Insertar ordenadamente
+                if (id < primero->id)
                 {
-                    nuevo->siguiente = primero; // El siguiente del nuevo es el primero
-                    primero->anterior = nuevo;  // El anterior del primero es el nuevo
-                    primero = nuevo; // El nuevo nodo ahora es el primero
+                    nuevo->siguiente = primero;
+                    primero->anterior = nuevo;
+                    primero = nuevo;
                 }
-                else if (nuevo->id > ultimo->id) // Si el ID es mayor que el último
+                else if (id > ultimo->id)
                 {
-                    ultimo->siguiente = nuevo; // El siguiente del último es el nuevo
-                    nuevo->anterior = ultimo;  // El anterior del nuevo es el último
-                    ultimo = nuevo;  // El nuevo nodo ahora es el último
+                    ultimo->siguiente = nuevo;
+                    nuevo->anterior = ultimo;
+                    ultimo = nuevo;
                 }
                 else
                 {
-                    // Si el ID está en medio, buscar el lugar adecuado
-                    NodoEncabezado<int>* tmp = primero;
+                    NodeEncabezado* tmp = primero;
                     while (tmp != null)
                     {
-                        // Insertar entre nodos si el ID es menor que el actual
-                        if (nuevo->id < tmp->id)
+                        if (id < tmp->id)
                         {
-                            nuevo->siguiente = tmp;         // El siguiente del nuevo es el actual
-                            nuevo->anterior = tmp->anterior; // El anterior del nuevo es el anterior del actual
-                            tmp->anterior->siguiente = nuevo; // El siguiente del anterior apunta al nuevo
-                            tmp->anterior = nuevo; // El anterior del actual apunta al nuevo
-                            break; // Terminamos la inserción
+                            nuevo->siguiente = tmp;
+                            nuevo->anterior = tmp->anterior;
+                            tmp->anterior->siguiente = nuevo;
+                            tmp->anterior = nuevo;
+                            break;
                         }
-                        else
-                        {
-                            tmp = tmp->siguiente; // Continuar buscando
-                        }
+                        tmp = tmp->siguiente;
                     }
                 }
             }
         }
 
-        // Método para mostrar todos los nodos de la lista
+        /// <summary>
+        /// Retorna el encabezado con ID 'id', o null si no existe.
+        /// </summary>
+        public NodeEncabezado* getEncabezado(int id)
+        {
+            NodeEncabezado* tmp = primero;
+            while (tmp != null)
+            {
+                if (tmp->id == id)
+                    return tmp;
+                tmp = tmp->siguiente;
+            }
+            return null;
+        }
+
+        /// <summary>
+        /// Muestra los encabezados en consola.
+        /// </summary>
         public void Mostrar()
         {
             if (primero == null)
             {
-                Console.WriteLine("Lista vacía."); // Si la lista está vacía, mostrar un mensaje
+                Console.WriteLine("Lista vacía.");
                 return;
             }
-
-            // Recorremos la lista y mostramos los IDs de los nodos
-            NodoEncabezado<int>* tmp = primero;
+            NodeEncabezado* tmp = primero;
             while (tmp != null)
             {
-                Console.WriteLine("Encabezado " + tipo + " " + Convert.ToString(tmp->id)); // Mostrar ID
-                tmp = tmp->siguiente; // Avanzar al siguiente nodo
+                Console.WriteLine($"{tipo} ID: {tmp->id}");
+                tmp = tmp->siguiente;
             }
         }
 
-        // Método para obtener un nodo por su ID
-        public NodoEncabezado<int>* getEncabezado(int id)
-        {
-            NodoEncabezado<int>* tmp = primero;
-            while (tmp != null)
-            {
-                if (id == tmp->id) return tmp; // Si encontramos el nodo, lo retornamos
-                tmp = tmp->siguiente; // Si no, seguimos al siguiente nodo
-            }
-
-            return null; // Si no encontramos el nodo, retornamos null
-        }
-
-        // Destructor que libera la memoria de todos los nodos al destruir la lista
+        /// <summary>
+        /// Destructor: libera la memoria de todos los nodos de encabezado.
+        /// </summary>
         ~ListaEncabezado()
         {
-            if (primero == null) return; // Si la lista ya está vacía, no hacemos nada
-
-            // Liberar cada nodo de la lista
+            if (primero == null) return;
             while (primero != null)
             {
-                NodoEncabezado<int>* tmp = primero;  // Apuntar al primer nodo
-                primero = primero->siguiente;  // Avanzar al siguiente nodo
-                Marshal.FreeHGlobal((IntPtr)tmp); // Liberar la memoria del nodo actual
+                NodeEncabezado* tmp = primero;
+                primero = primero->siguiente;
+                Marshal.FreeHGlobal((IntPtr)tmp);
             }
         }
     }

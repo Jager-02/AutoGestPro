@@ -3,239 +3,225 @@ using System.Runtime.InteropServices;
 
 namespace AutoGestPro.DataStructures.MatrizDispersa
 {
-    public unsafe class MatrizDispersa<T> where T : unmanaged
+    /// <summary>
+    /// Matriz dispersa que asocia:
+    ///  - Fila:   ID del vehículo
+    ///  - Columna: ID del repuesto
+    ///  - Celda:  texto del servicio (almacenado en 'nombre')
+    /// </summary>
+    public unsafe class MatrizDispersa
     {
-        public int capa; // Representa una capa adicional que puede ser utilizada en la visualización de la matriz.
-        public ListaEncabezado<int> filas; // Lista de encabezados para las filas
-        public ListaEncabezado<int> columnas; // Lista de encabezados para las columnas
+        public int capa;
+        public ListaEncabezado filas;    // Fila -> ID Vehículo
+        public ListaEncabezado columnas; // Columna -> ID Repuesto
 
-        // Constructor de la clase MatrizDispersa
         public MatrizDispersa(int capa)
         {
-            this.capa = capa; // Inicializa la capa
-            filas = new ListaEncabezado<int>("Fila"); // Inicializa la lista de encabezados de filas
-            columnas = new ListaEncabezado<int>("Columna"); // Inicializa la lista de encabezados de columnas
+            this.capa = capa;
+            filas = new ListaEncabezado("Fila");
+            columnas = new ListaEncabezado("Columna");
         }
 
-        // Método para insertar un nuevo nodo en la matriz dispersa
-        public void insert(int pos_x, int pos_y, string nombre)
+        /// <summary>
+        /// Inserta un nodo interno en la celda (pos_x, pos_y) con el texto 'name'.
+        /// </summary>
+        public void insert(int pos_x, int pos_y, string name)
         {
-            // Creación de un nuevo nodo interno que será insertado en la matriz
-            NodoInterno<int>* nuevo = (NodoInterno<int>*)Marshal.AllocHGlobal(sizeof(NodoInterno<int>));
-            nuevo->id = 1; // Asigna un ID al nodo
-            nuevo->nombre = nombre; // Asigna el nombre proporcionado al nodo
-            nuevo->coordenadaX = pos_x; // Asigna la coordenada X (fila)
-            nuevo->coordenadaY = pos_y; // Asigna la coordenada Y (columna)
+            // Reservamos memoria para el nodo interno
+            NodeInterno* nuevo = (NodeInterno*)Marshal.AllocHGlobal(sizeof(NodeInterno));
+
+            // Inicializamos sus campos
+            nuevo->id = 0;  // si deseas asignar un ID real, hazlo
+            nuevo->coordenadaX = pos_x;
+            nuevo->coordenadaY = pos_y;
             nuevo->arriba = null;
             nuevo->abajo = null;
             nuevo->derecha = null;
             nuevo->izquierda = null;
 
-            // Verificar si ya existen los encabezados para la fila y columna en la matriz
-            NodoEncabezado<int>* nodo_X = filas.getEncabezado(pos_x); // Obtener el encabezado de la fila
-            NodoEncabezado<int>* nodo_Y = columnas.getEncabezado(pos_y); // Obtener el encabezado de la columna
+            // Limpiar el buffer 'nombre'
+            for (int i = 0; i < 100; i++)
+                nuevo->nombre[i] = '\0';
 
-            // Si el encabezado de la fila no existe, crearlo
-            if (nodo_X == null)
+            // Copiar 'name' a 'nombre'
+            var sourceSpan = name.AsSpan();
+            int length = Math.Min(sourceSpan.Length, 100);
+            for (int i = 0; i < length; i++)
             {
-                filas.insertar_nodoEncabezado(pos_x); // Crear encabezado para la fila
-                nodo_X = filas.getEncabezado(pos_x); // Obtener el encabezado de la fila recién creado
+                nuevo->nombre[i] = sourceSpan[i];
             }
 
-            // Si el encabezado de la columna no existe, crearlo
-            if (nodo_Y == null)
+            // Verificar/crear encabezados de fila/columna
+            NodeEncabezado* nodoX = filas.getEncabezado(pos_x);
+            if (nodoX == null)
             {
-                columnas.insertar_nodoEncabezado(pos_y); // Crear encabezado para la columna
-                nodo_Y = columnas.getEncabezado(pos_y); // Obtener el encabezado de la columna recién creado
+                filas.insertar_nodoEncabezado(pos_x);
+                nodoX = filas.getEncabezado(pos_x);
             }
 
-            // Verificar que ambos encabezados hayan sido creados correctamente
-            if (nodo_X == null || nodo_Y == null)
+            NodeEncabezado* nodoY = columnas.getEncabezado(pos_y);
+            if (nodoY == null)
             {
-                throw new InvalidOperationException("Error al crear los encabezados.");
+                columnas.insertar_nodoEncabezado(pos_y);
+                nodoY = columnas.getEncabezado(pos_y);
             }
 
-            // Insertar el nuevo nodo en la fila correspondiente
-            if (nodo_X->acceso == null)
+            // Insertar en la fila
+            if (nodoX->acceso == null)
             {
-                nodo_X->acceso = nuevo; // Si la fila está vacía, asignamos el nuevo nodo como el primer acceso
+                nodoX->acceso = nuevo;
             }
             else
             {
-                // Si ya hay nodos en la fila, buscamos el lugar adecuado para insertar el nuevo nodo
-                NodoInterno<int>* tmp = nodo_X->acceso;
-                while (tmp != null)
+                NodeInterno* tmp = nodoX->acceso;
+                while (true)
                 {
-                    // Si la columna del nuevo nodo es menor que la columna del nodo actual, insertamos el nuevo nodo antes
                     if (nuevo->coordenadaY < tmp->coordenadaY)
                     {
+                        // Insertar antes
                         nuevo->derecha = tmp;
                         nuevo->izquierda = tmp->izquierda;
-                        tmp->izquierda->derecha = nuevo;
+                        if (tmp->izquierda != null)
+                            tmp->izquierda->derecha = nuevo;
                         tmp->izquierda = nuevo;
                         break;
                     }
                     else if (nuevo->coordenadaX == tmp->coordenadaX && nuevo->coordenadaY == tmp->coordenadaY)
                     {
-                        // Verificar que no haya nodos duplicados (con las mismas coordenadas)
+                        // Celda ya ocupada, se podría concatenar
                         break;
                     }
                     else
                     {
-                        // Si no hemos encontrado el lugar, seguimos buscando
                         if (tmp->derecha == null)
                         {
-                            tmp->derecha = nuevo; // Insertamos el nodo al final de la fila
+                            tmp->derecha = nuevo;
                             nuevo->izquierda = tmp;
                             break;
                         }
-                        else
-                        {
-                            tmp = tmp->derecha; // Avanzamos al siguiente nodo en la fila
-                        }
+                        tmp = tmp->derecha;
                     }
                 }
             }
 
-            // Insertar el nuevo nodo en la columna correspondiente
-            if (nodo_Y->acceso == null)
+            // Insertar en la columna
+            if (nodoY->acceso == null)
             {
-                nodo_Y->acceso = nuevo; // Si la columna está vacía, asignamos el nuevo nodo como el primer acceso
+                nodoY->acceso = nuevo;
             }
             else
             {
-                // Si ya hay nodos en la columna, buscamos el lugar adecuado para insertar el nuevo nodo
-                NodoInterno<int>* tmp2 = nodo_Y->acceso;
-                while (tmp2 != null)
+                NodeInterno* tmp2 = nodoY->acceso;
+                while (true)
                 {
-                    // Si la fila del nuevo nodo es menor que la fila del nodo actual, insertamos el nuevo nodo antes
                     if (nuevo->coordenadaX < tmp2->coordenadaX)
                     {
+                        // Insertar antes
                         nuevo->abajo = tmp2;
                         nuevo->arriba = tmp2->arriba;
-                        tmp2->arriba->abajo = nuevo;
+                        if (tmp2->arriba != null)
+                            tmp2->arriba->abajo = nuevo;
                         tmp2->arriba = nuevo;
                         break;
                     }
                     else if (nuevo->coordenadaX == tmp2->coordenadaX && nuevo->coordenadaY == tmp2->coordenadaY)
                     {
-                        // Verificar que no haya nodos duplicados (con las mismas coordenadas)
+                        // Celda ya ocupada
                         break;
                     }
                     else
                     {
-                        // Si no hemos encontrado el lugar, seguimos buscando
                         if (tmp2->abajo == null)
                         {
-                            tmp2->abajo = nuevo; // Insertamos el nodo al final de la columna
+                            tmp2->abajo = nuevo;
                             nuevo->arriba = tmp2;
                             break;
                         }
-                        else
-                        {
-                            tmp2 = tmp2->abajo; // Avanzamos al siguiente nodo en la columna
-                        }
+                        tmp2 = tmp2->abajo;
                     }
                 }
             }
         }
 
-        // Método para mostrar la matriz dispersa
+        /// <summary>
+        /// Muestra la matriz en consola.
+        /// </summary>
         public void mostrar()
         {
-            // Imprimir los encabezados de columnas
-            NodoEncabezado<int>* y_columna = columnas.primero;
-            Console.Write("\t"); // Espacio inicial para alinear las columnas
-
-            // Imprimir los IDs de las columnas
-            while (y_columna != null)
+            // Encabezados de columna
+            NodeEncabezado* col = columnas.primero;
+            Console.Write("\t");
+            while (col != null)
             {
-                Console.Write(y_columna->id + "\t"); // Imprimir el encabezado de cada columna
-                y_columna = y_columna->siguiente;
+                Console.Write($"{col->id}\t");
+                col = col->siguiente;
             }
-            Console.WriteLine(); // Salto de línea después de las cabeceras de las columnas
+            Console.WriteLine();
 
-            // Imprimir los nodos de cada fila
-            NodoEncabezado<int>* x_fila = filas.primero;
-            while (x_fila != null)
+            // Recorremos filas
+            NodeEncabezado* row = filas.primero;
+            while (row != null)
             {
-                // Imprimir el encabezado de la fila
-                Console.Write(x_fila->id + "\t");
+                Console.Write($"{row->id}\t");
+                NodeInterno* interno = row->acceso;
 
-                // Imprimir los valores de la fila
-                NodoInterno<int>* interno = x_fila->acceso;
-                NodoEncabezado<int>* y_columna_iter = columnas.primero;
-
-                // Imprimir los valores de las columnas de la fila
-                while (y_columna_iter != null)
+                col = columnas.primero;
+                while (col != null)
                 {
-                    if (interno != null && interno->coordenadaY == y_columna_iter->id)
+                    if (interno != null && interno->coordenadaY == col->id)
                     {
-                        Console.Write(interno->nombre + "\t"); // Si el nodo interno existe, mostrar su nombre
-                        interno = interno->derecha; // Mover al siguiente nodo en la fila
+                        // Leer el buffer 'nombre'
+                        char* ptr = interno->nombre;
+                        string contenido = new string(ptr).TrimEnd('\0');
+                        Console.Write($"{contenido}\t");
+                        interno = interno->derecha;
                     }
                     else
                     {
-                        Console.Write("0\t"); // Si no hay nodo, mostrar 0 (representa la ausencia de un valor en esa posición)
+                        Console.Write("0\t");
                     }
-                    y_columna_iter = y_columna_iter->siguiente; // Avanzar a la siguiente columna
+                    col = col->siguiente;
                 }
-                Console.WriteLine(); // Salto de línea después de imprimir una fila
-                x_fila = x_fila->siguiente; // Avanzar a la siguiente fila
+                Console.WriteLine();
+                row = row->siguiente;
             }
         }
 
-        // Destructor para liberar la memoria de los nodos internos y encabezados
+        /// <summary>
+        /// Destructor que libera la memoria de filas y columnas.
+        /// </summary>
         ~MatrizDispersa()
         {
-            // Liberar memoria de los nodos internos y encabezados de filas
-            NodoEncabezado<int>* x_fila = filas.primero;
-            while (x_fila != null)
+            // Liberar filas
+            NodeEncabezado* row = filas.primero;
+            while (row != null)
             {
-                // Liberar los nodos internos de la fila
-                NodoInterno<int>* interno = x_fila->acceso;
+                NodeInterno* interno = row->acceso;
                 while (interno != null)
                 {
-                    NodoInterno<int>* tmp = interno;
+                    NodeInterno* tmp = interno;
                     interno = interno->derecha;
-                    if (tmp != null)
-                    {
-                        Marshal.FreeHGlobal((IntPtr)tmp);
-                    }
+                    Marshal.FreeHGlobal((IntPtr)tmp);
                 }
-
-                // Liberar el encabezado de fila
-                NodoEncabezado<int>* tmp_fila = x_fila;
-                x_fila = x_fila->siguiente;
-                if (tmp_fila != null)
-                {
-                    Marshal.FreeHGlobal((IntPtr)tmp_fila);
-                }
+                NodeEncabezado* tmpRow = row;
+                row = row->siguiente;
+                Marshal.FreeHGlobal((IntPtr)tmpRow);
             }
 
-            // Liberar memoria de los nodos internos y encabezados de columnas
-            NodoEncabezado<int>* x_columna = columnas.primero;
-            while (x_columna != null)
+            // Liberar columnas
+            NodeEncabezado* col = columnas.primero;
+            while (col != null)
             {
-                // Liberar los nodos internos de la columna
-                NodoInterno<int>* interno = x_columna->acceso;
+                NodeInterno* interno = col->acceso;
                 while (interno != null)
                 {
-                    NodoInterno<int>* tmp = interno;
+                    NodeInterno* tmp = interno;
                     interno = interno->abajo;
-                    if (tmp != null)
-                    {
-                        Marshal.FreeHGlobal((IntPtr)tmp);
-                    }
+                    Marshal.FreeHGlobal((IntPtr)tmp);
                 }
-
-                // Liberar el encabezado de columna
-                NodoEncabezado<int>* tmp_columna = x_columna;
-                x_columna = x_columna->siguiente;
-                if (tmp_columna != null)
-                {
-                    Marshal.FreeHGlobal((IntPtr)tmp_columna);
-                }
+                NodeEncabezado* tmpCol = col;
+                col = col->siguiente;
+                Marshal.FreeHGlobal((IntPtr)tmpCol);
             }
         }
     }

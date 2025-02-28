@@ -14,10 +14,12 @@ namespace AutoGestPro.DataStructures.ListaDoblementeEnlazada
             tail = null;
         }
 
-        public void Insertar(int id, string nombreLocal, string nombrePropietario, string direccion)
+        // Método para insertar un vehículo en la lista doblemente enlazada.
+        // Se recibe: id, idUsuario, marca, modelo (año) y placa.
+        public void Insertar(int id, int idUsuario, string marca, int modelo, string placa)
         {
             Node* nuevoNodo = (Node*)NativeMemory.Alloc((nuint)sizeof(Node));
-            *nuevoNodo = new Node(id, nombreLocal, nombrePropietario, direccion);
+            *nuevoNodo = new Node(id, idUsuario, marca, modelo, placa);
 
             if (head == null)
             {

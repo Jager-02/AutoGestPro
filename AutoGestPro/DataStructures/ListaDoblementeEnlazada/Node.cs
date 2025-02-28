@@ -5,42 +5,60 @@ namespace AutoGestPro.DataStructures.ListaDoblementeEnlazada
     public unsafe struct Node
     {
         public int Id;
-        public fixed char NombreLocal[50];
-        public fixed char NombrePropietario[50];
-        public fixed char Direccion[100];
+        public int Id_Usuario;
+        public fixed char Marca[20];
+        public fixed char Modelo[5];
+        public fixed char Placa[10];
         public Node* Next;
         public Node* Prev;
 
-        public Node(int id, string nombreLocal, string nombrePropietario, string direccion)
+        public Node(int id, int idUsuario, string marca, int modelo, string placa)
         {
             Id = id;
+            Id_Usuario = idUsuario;
             Next = null;
             Prev = null;
 
-            fixed (char* nl = NombreLocal)
+            // Copiar "Marca" (máximo 20 caracteres)
+            fixed (char* m = Marca)
             {
-                for (int i = 0; i < nombreLocal.Length && i < 50; i++)
-                    nl[i] = nombreLocal[i];
+                var destSpan = new Span<char>(m, 20);
+                var sourceSpan = marca.AsSpan();
+                if (sourceSpan.Length > 20)
+                    sourceSpan = sourceSpan.Slice(0, 20);
+                sourceSpan.CopyTo(destSpan);
             }
 
-            fixed (char* np = NombrePropietario)
+            // Convertir modelo a string y copiarlo (máximo 5 caracteres)
+            string modeloStr = modelo.ToString();
+            fixed (char* mod = Modelo)
             {
-                for (int i = 0; i < nombrePropietario.Length && i < 50; i++)
-                    np[i] = nombrePropietario[i];
+                var destSpan = new Span<char>(mod, 5);
+                var sourceSpan = modeloStr.AsSpan();
+                if (sourceSpan.Length > 5)
+                    sourceSpan = sourceSpan.Slice(0, 5);
+                sourceSpan.CopyTo(destSpan);
             }
 
-            fixed (char* d = Direccion)
+            // Copiar "Placa" (máximo 10 caracteres)
+            fixed (char* p = Placa)
             {
-                for (int i = 0; i < direccion.Length && i < 100; i++)
-                    d[i] = direccion[i];
+                var destSpan = new Span<char>(p, 10);
+                var sourceSpan = placa.AsSpan();
+                if (sourceSpan.Length > 10)
+                    sourceSpan = sourceSpan.Slice(0, 10);
+                sourceSpan.CopyTo(destSpan);
             }
         }
 
         public override string ToString()
         {
-            fixed (char* nl = NombreLocal, np = NombrePropietario, d = Direccion)
+            fixed (char* m = Marca, mod = Modelo, p = Placa)
             {
-                return $"ID: {Id}, NombreLocal: {new string(nl)}, Propietario: {new string(np)}, Dirección: {new string(d)}";
+                string marcaStr = new string(m).TrimEnd('\0');
+                string modeloStr = new string(mod).TrimEnd('\0');
+                string placaStr = new string(p).TrimEnd('\0');
+                return $"ID: {Id}, ID_Usuario: {Id_Usuario}, Marca: {marcaStr}, Modelo: {modeloStr}, Placa: {placaStr}";
             }
         }
     }
