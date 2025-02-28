@@ -1,6 +1,6 @@
 using System;
 using Gtk;
-using AutoGestPro.Interfaces; // Para acceder a las otras ventanas
+using AutoGestPro.Interfaces;
 
 namespace AutoGestPro.Interfaces
 {
@@ -8,12 +8,12 @@ namespace AutoGestPro.Interfaces
     {
         public MainWindow() : base("AutoGest Pro - Menú Principal (Usuario Root)")
         {
-            // Configuración de la ventana
             SetDefaultSize(300, 400);
             SetPosition(WindowPosition.Center);
+
+            // OJO: No cierres la app al cerrar esta ventana, porque abriremos ventanas secundarias
             DeleteEvent += (o, args) => Application.Quit();
 
-            // Contenedor vertical para los botones
             Box vbox = new Box(Orientation.Vertical, 10);
             Add(vbox);
 
@@ -22,9 +22,10 @@ namespace AutoGestPro.Interfaces
             vbox.PackStart(btnCargasMasivas, false, false, 5);
             btnCargasMasivas.Clicked += (sender, e) =>
             {
-                // Abre la ventana de Carga Masiva
-                CargaMasivaWindow cmWindow = new CargaMasivaWindow();
+                // Creamos la ventana de carga masiva, pasándole la instancia de MainWindow
+                CargaMasivaWindow cmWindow = new CargaMasivaWindow(this);
                 cmWindow.Show();
+                Hide(); // Ocultamos la ventana principal
             };
 
             // Botón 2: Ingreso Individual
@@ -32,9 +33,9 @@ namespace AutoGestPro.Interfaces
             vbox.PackStart(btnIngresoIndividual, false, false, 5);
             btnIngresoIndividual.Clicked += (sender, e) =>
             {
-                // Abre la ventana para ingresar un usuario
-                IngresoUsuarioWindow iuWindow = new IngresoUsuarioWindow();
+                IngresoUsuarioWindow iuWindow = new IngresoUsuarioWindow(this);
                 iuWindow.Show();
+                Hide();
             };
 
             // Botón 3: Gestión de Usuarios
@@ -42,9 +43,9 @@ namespace AutoGestPro.Interfaces
             vbox.PackStart(btnGestionUsuarios, false, false, 5);
             btnGestionUsuarios.Clicked += (sender, e) =>
             {
-                // Abre la ventana para editar (o gestionar) usuarios
-                EditarUsuarioWindow euWindow = new EditarUsuarioWindow();
+                EditarUsuarioWindow euWindow = new EditarUsuarioWindow(this);
                 euWindow.Show();
+                Hide();
             };
 
             // Botón 4: Generar Servicio
@@ -52,9 +53,9 @@ namespace AutoGestPro.Interfaces
             vbox.PackStart(btnGenerarServicio, false, false, 5);
             btnGenerarServicio.Clicked += (sender, e) =>
             {
-                // Abre la ventana para crear un servicio
-                CrearServicioWindow csWindow = new CrearServicioWindow();
+                CrearServicioWindow csWindow = new CrearServicioWindow(this);
                 csWindow.Show();
+                Hide();
             };
 
             // Botón 5: Cancelar Factura
@@ -62,9 +63,9 @@ namespace AutoGestPro.Interfaces
             vbox.PackStart(btnCancelarFactura, false, false, 5);
             btnCancelarFactura.Clicked += (sender, e) =>
             {
-                // Abre la ventana de facturación (o podrías crear una ventana específica para cancelar facturas)
-                FacturacionWindow factWindow = new FacturacionWindow();
+                FacturacionWindow factWindow = new FacturacionWindow(this);
                 factWindow.Show();
+                Hide();
             };
 
             ShowAll();
