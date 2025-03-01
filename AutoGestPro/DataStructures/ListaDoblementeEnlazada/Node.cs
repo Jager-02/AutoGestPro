@@ -19,7 +19,7 @@ namespace AutoGestPro.DataStructures.ListaDoblementeEnlazada
             Next = null;
             Prev = null;
 
-            // Copiar Marca
+            // Copiar Marca (máximo 20 caracteres)
             fixed (char* m = Marca)
             {
                 var destSpan = new Span<char>(m, 20);
@@ -29,7 +29,7 @@ namespace AutoGestPro.DataStructures.ListaDoblementeEnlazada
                 sourceSpan.CopyTo(destSpan);
             }
 
-            // Convertir modelo a string y copiarlo
+            // Copiar Modelo (convertimos a string primero)
             string modeloStr = modelo.ToString();
             fixed (char* mod = Modelo)
             {
@@ -40,7 +40,7 @@ namespace AutoGestPro.DataStructures.ListaDoblementeEnlazada
                 sourceSpan.CopyTo(destSpan);
             }
 
-            // Copiar Placa
+            // Copiar Placa (máximo 10 caracteres)
             fixed (char* p = Placa)
             {
                 var destSpan = new Span<char>(p, 10);
@@ -53,13 +53,11 @@ namespace AutoGestPro.DataStructures.ListaDoblementeEnlazada
 
         public override string ToString()
         {
-            fixed (char* m = Marca, mod = Modelo, p = Placa)
-            {
-                string marcaStr = new string(m).TrimEnd('\0');
-                string modeloStr = new string(mod).TrimEnd('\0');
-                string placaStr = new string(p).TrimEnd('\0');
-                return $"ID: {Id}, ID_Usuario: {Id_Usuario}, Marca: {marcaStr}, Modelo: {modeloStr}, Placa: {placaStr}";
-            }
+            // Aquí también evitamos "fixed" adicional usando la técnica de copia manual
+            // o new string(Marca, 0, length) dentro de un unsafe.
+            // Como ejemplo, haré la copia manual en la parte que lee la data
+            // (ver en VehicleManager o ListaDoblementeEnlazada).
+            return $"Node -> ID: {Id}, ID_Usuario: {Id_Usuario}";
         }
     }
 }

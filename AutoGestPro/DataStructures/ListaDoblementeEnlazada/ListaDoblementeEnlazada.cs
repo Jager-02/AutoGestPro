@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.Runtime.InteropServices;
+using AutoGestPro.Models;
 
 namespace AutoGestPro.DataStructures.ListaDoblementeEnlazada
 {
@@ -31,9 +33,6 @@ namespace AutoGestPro.DataStructures.ListaDoblementeEnlazada
             }
         }
 
-        /// <summary>
-        /// Busca un vehículo por ID y retorna el nodo si lo encuentra; de lo contrario, null.
-        /// </summary>
         public Node* Buscar(int id)
         {
             Node* actual = head;
@@ -75,6 +74,7 @@ namespace AutoGestPro.DataStructures.ListaDoblementeEnlazada
             Node* actual = head;
             while (actual != null)
             {
+                // Mostramos un toString básico
                 Console.WriteLine(actual->ToString());
                 actual = actual->Next;
             }
@@ -90,6 +90,54 @@ namespace AutoGestPro.DataStructures.ListaDoblementeEnlazada
             }
         }
 
+        // Retorna todos los vehículos en forma de lista, copiando manualmente
+        public List<Vehiculo> ObtenerTodos()
+        {
+            List<Vehiculo> lista = new List<Vehiculo>();
+            Node* actual = head;
+            while (actual != null)
+            {
+                // 1) Copiamos 'Marca'
+                char[] marcaArr = new char[20];
+                for (int i = 0; i < 20; i++)
+                {
+                    marcaArr[i] = actual->Marca[i];
+                }
+                string marca = new string(marcaArr).TrimEnd('\0');
+
+                // 2) Copiamos 'Modelo'
+                char[] modeloArr = new char[5];
+                for (int i = 0; i < 5; i++)
+                {
+                    modeloArr[i] = actual->Modelo[i];
+                }
+                string modeloStr = new string(modeloArr).TrimEnd('\0');
+
+                // 3) Copiamos 'Placa'
+                char[] placaArr = new char[10];
+                for (int i = 0; i < 10; i++)
+                {
+                    placaArr[i] = actual->Placa[i];
+                }
+                string placa = new string(placaArr).TrimEnd('\0');
+
+                // Convertimos modeloStr a int
+                int modelo = int.Parse(modeloStr);
+
+                Vehiculo veh = new Vehiculo(
+                    actual->Id,
+                    actual->Id_Usuario,
+                    marca,
+                    modelo,
+                    placa
+                );
+                lista.Add(veh);
+
+                actual = actual->Next;
+            }
+            return lista;
+        }
+
         ~ListaDoblementeEnlazada()
         {
             Node* actual = head;
@@ -100,7 +148,5 @@ namespace AutoGestPro.DataStructures.ListaDoblementeEnlazada
                 NativeMemory.Free(temp);
             }
         }
-
-        
     }
 }

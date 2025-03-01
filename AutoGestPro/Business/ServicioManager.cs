@@ -13,31 +13,29 @@ namespace AutoGestPro.Business
             serviciosQueue = new ColaServicio();
         }
 
-        // Agrega un servicio a la cola
         public void AgregarServicio(Servicio servicio)
         {
             serviciosQueue.Encolar(servicio);
-            Console.WriteLine("Servicio encolado.");
+            System.Console.WriteLine("Servicio encolado.");
         }
 
-        // Atiende (desencola) un servicio
         public Servicio? AtenderServicio()
         {
             Servicio? servicio = serviciosQueue.Desencolar();
             if (servicio != null)
-                Console.WriteLine("Servicio atendido: " + servicio.ToString());
+                System.Console.WriteLine("Servicio atendido: " + servicio.ToString());
             else
-                Console.WriteLine("No hay servicios en cola.");
+                System.Console.WriteLine("No hay servicios en cola.");
             return servicio;
         }
 
         public void MostrarServicios()
         {
-            Console.WriteLine("Servicios en cola:");
+            System.Console.WriteLine("Servicios en cola:");
             serviciosQueue.Print();
         }
 
-        // === Nuevo método: retorna todos los servicios (cola completa) como una lista. ===
+        // Método para obtener la lista completa de servicios
         public List<Servicio> GetAllServices()
         {
             return serviciosQueue.GetAllServices();

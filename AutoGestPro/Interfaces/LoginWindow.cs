@@ -36,7 +36,7 @@ namespace AutoGestPro.Interfaces
                 string usuario = entryUsuario.Text;
                 string password = entryPassword.Text;
 
-                if (usuario.Equals("1") && password.Equals("2"))
+                if (usuario.Equals("root@gmail.com") && password.Equals("root123"))
                 {
                     MessageDialog md = new MessageDialog(
                         this,

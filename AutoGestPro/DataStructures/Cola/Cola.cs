@@ -53,7 +53,7 @@ namespace AutoGestPro.DataStructures.Cola
             Console.WriteLine("NULL");
         }
 
-        // === Nuevo método: retorna todos los servicios en la cola como una lista. ===
+        // Nuevo método: retorna todos los servicios
         public List<Servicio> GetAllServices()
         {
             List<Servicio> lista = new List<Servicio>();

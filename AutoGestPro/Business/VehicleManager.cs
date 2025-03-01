@@ -52,18 +52,15 @@ namespace AutoGestPro.Business
             );
         }
 
-        /// <summary>
-        /// Retorna un Vehiculo? si se encuentra el ID en la lista, de lo contrario null.
-        /// </summary>
         public Vehiculo? BuscarVehiculo(int id)
         {
-            var nodo = vehiculos.Buscar(id);
+            Node* nodo = vehiculos.Buscar(id);
             if (nodo == null) return null;
 
-            // Extraer datos del nodo
-            string marca = new string(nodo->Marca).TrimEnd('\0');
-            string modeloStr = new string(nodo->Modelo).TrimEnd('\0');
-            string placa = new string(nodo->Placa).TrimEnd('\0');
+            // Convertir a string
+            string marca = new string(nodo->Marca, 0, 20).TrimEnd('\0');
+            string modeloStr = new string(nodo->Modelo, 0, 5).TrimEnd('\0');
+            string placa = new string(nodo->Placa, 0, 10).TrimEnd('\0');
 
             int idUsuario = nodo->Id_Usuario;
             int modelo = int.Parse(modeloStr);
@@ -79,6 +76,12 @@ namespace AutoGestPro.Business
         public void RemoveVehicle(int id)
         {
             vehiculos.Eliminar(id);
+        }
+
+        // Nuevo método: obtener todos los vehículos en lista
+        public List<Vehiculo> ObtenerVehiculos()
+        {
+            return vehiculos.ObtenerTodos();
         }
     }
 }
