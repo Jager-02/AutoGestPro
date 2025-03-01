@@ -1,5 +1,6 @@
 using AutoGestPro.Models;
 using AutoGestPro.DataStructures.Cola;
+using System.Collections.Generic;
 
 namespace AutoGestPro.Business
 {
@@ -34,6 +35,12 @@ namespace AutoGestPro.Business
         {
             Console.WriteLine("Servicios en cola:");
             serviciosQueue.Print();
+        }
+
+        // === Nuevo método: retorna todos los servicios (cola completa) como una lista. ===
+        public List<Servicio> GetAllServices()
+        {
+            return serviciosQueue.GetAllServices();
         }
     }
 }

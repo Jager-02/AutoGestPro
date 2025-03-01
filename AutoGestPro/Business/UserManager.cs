@@ -9,7 +9,7 @@ namespace AutoGestPro.Business
 {
     public class UserManager
     {
-        //Utilizamos la lista simple genérica para almacenar objetos de tipo Usuario
+        // Utilizamos la lista simple genérica para almacenar objetos de tipo Usuario
         private ListaSimple<Usuario> usuarios;
 
         public UserManager()
@@ -63,6 +63,12 @@ namespace AutoGestPro.Business
             {
                 Console.WriteLine("Error al cargar usuarios desde el archivo JSON: " + ex.Message);
             }
+        }
+
+        // Método para buscar un usuario por ID
+        public Usuario? BuscarUsuario(int id)
+        {
+            return usuarios.Buscar(u => u.ID == id);
         }
     }
 }

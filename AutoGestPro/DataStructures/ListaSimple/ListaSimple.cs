@@ -8,14 +8,12 @@ namespace AutoGestPro.DataStructures.ListaSimple
         // Propiedad privada que mantiene el primer nodo de la lista
         private Nodo<T>? cabeza;
 
-
         // Constructor de la lista simple
         public ListaSimple()
         {
             // Inicializamos la lista vacía (cabeza es null al principio)
             cabeza = null;
         }
-
 
         // Método para insertar un nuevo nodo al final de la lista
         public void Insertar(T data)
@@ -36,12 +34,10 @@ namespace AutoGestPro.DataStructures.ListaSimple
                 {
                     temp = temp.Sig;  // Nos movemos al siguiente nodo
                 }
-
                 // Una vez en el último nodo, enlazamos el nuevo nodo
                 temp.Sig = nuevo;
             }
         }
-
 
         // Método para eliminar un nodo con un dato específico de la lista
         public void Eliminar(T data)
@@ -82,6 +78,18 @@ namespace AutoGestPro.DataStructures.ListaSimple
                 temp = temp.Sig;  // Avanzamos al siguiente nodo
             }
         }
-        
+
+        // Método para buscar un elemento usando un predicado
+        public T? Buscar(Predicate<T> predicate)
+        {
+            Nodo<T>? temp = cabeza;
+            while (temp != null)
+            {
+                if (predicate(temp.Data))
+                    return temp.Data;
+                temp = temp.Sig;
+            }
+            return default;
+        }
     }
 }

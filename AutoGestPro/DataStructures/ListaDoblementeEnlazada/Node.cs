@@ -19,34 +19,34 @@ namespace AutoGestPro.DataStructures.ListaDoblementeEnlazada
             Next = null;
             Prev = null;
 
-            // Copiar "Marca" (máximo 20 caracteres)
+            // Copiar Marca
             fixed (char* m = Marca)
             {
                 var destSpan = new Span<char>(m, 20);
                 var sourceSpan = marca.AsSpan();
                 if (sourceSpan.Length > 20)
-                    sourceSpan = sourceSpan.Slice(0, 20);
+                    sourceSpan = sourceSpan[..20];
                 sourceSpan.CopyTo(destSpan);
             }
 
-            // Convertir modelo a string y copiarlo (máximo 5 caracteres)
+            // Convertir modelo a string y copiarlo
             string modeloStr = modelo.ToString();
             fixed (char* mod = Modelo)
             {
                 var destSpan = new Span<char>(mod, 5);
                 var sourceSpan = modeloStr.AsSpan();
                 if (sourceSpan.Length > 5)
-                    sourceSpan = sourceSpan.Slice(0, 5);
+                    sourceSpan = sourceSpan[..5];
                 sourceSpan.CopyTo(destSpan);
             }
 
-            // Copiar "Placa" (máximo 10 caracteres)
+            // Copiar Placa
             fixed (char* p = Placa)
             {
                 var destSpan = new Span<char>(p, 10);
                 var sourceSpan = placa.AsSpan();
                 if (sourceSpan.Length > 10)
-                    sourceSpan = sourceSpan.Slice(0, 10);
+                    sourceSpan = sourceSpan[..10];
                 sourceSpan.CopyTo(destSpan);
             }
         }

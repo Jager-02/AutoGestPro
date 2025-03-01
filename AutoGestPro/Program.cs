@@ -20,3 +20,5 @@ namespace AutoGestPro
         }
     }
 }
+
+// Comentario para que no se cierre en vscode

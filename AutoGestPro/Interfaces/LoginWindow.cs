@@ -7,40 +7,36 @@ namespace AutoGestPro.Interfaces
     {
         public LoginWindow() : base("AutoGest Pro - Inicio de Sesión")
         {
-            // Ajustes de la ventana
             SetDefaultSize(400, 300);
             SetPosition(WindowPosition.Center);
+            // Al cerrar esta ventana, salimos de la app
             DeleteEvent += (o, args) => Application.Quit();
 
-            // Contenedor vertical (Box con orientación vertical)
             Box vbox = new Box(Orientation.Vertical, 5);
             Add(vbox);
 
-            // Etiqueta y campo de entrada para el correo
             Label lblUsuario = new Label("Correo:");
             Entry entryUsuario = new Entry();
             vbox.PackStart(lblUsuario, false, false, 5);
             vbox.PackStart(entryUsuario, false, false, 5);
 
-            // Etiqueta y campo de entrada para la contraseña
             Label lblPassword = new Label("Contraseña:");
             Entry entryPassword = new Entry();
-            entryPassword.Visibility = false; // Oculta el texto para contraseñas
+            entryPassword.Visibility = false; // Oculta el texto
             vbox.PackStart(lblPassword, false, false, 5);
             vbox.PackStart(entryPassword, false, false, 5);
 
-            // Botón de inicio de sesión
+            // Botón "Iniciar Sesión"
             Button btnLogin = new Button("Iniciar Sesión");
             vbox.PackStart(btnLogin, false, false, 5);
 
-            // Evento del botón
+            // Evento del botón "Iniciar Sesión"
             btnLogin.Clicked += (sender, e) =>
             {
                 string usuario = entryUsuario.Text;
                 string password = entryPassword.Text;
 
-                // Validación básica de credenciales (usuario root)
-                if (usuario.Equals("root@gmail.com") && password.Equals("root123"))
+                if (usuario.Equals("1") && password.Equals("2"))
                 {
                     MessageDialog md = new MessageDialog(
                         this,
@@ -52,11 +48,9 @@ namespace AutoGestPro.Interfaces
                     md.Run();
                     md.Destroy();
 
-                    // Aquí podrías abrir la ventana principal (MainWindow):
-                    MainWindow mainWin = new MainWindow();
+                    // Abrir la ventana principal y ocultar la de login
+                    MainWindow mainWin = new MainWindow(this);
                     mainWin.Show();
-
-                    // Oculta la ventana de login
                     Hide();
                 }
                 else
@@ -73,7 +67,16 @@ namespace AutoGestPro.Interfaces
                 }
             };
 
-            // Muestra todos los elementos de la ventana
+            // Botón "Cerrar Programa"
+            Button btnCerrarPrograma = new Button("Cerrar Programa");
+            vbox.PackStart(btnCerrarPrograma, false, false, 5);
+
+            btnCerrarPrograma.Clicked += (sender, e) =>
+            {
+                // Cierra la app por completo
+                Application.Quit();
+            };
+
             ShowAll();
         }
     }

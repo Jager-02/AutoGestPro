@@ -1,4 +1,6 @@
 using AutoGestPro.Models;
+using System.Collections.Generic;
+using System;
 
 namespace AutoGestPro.DataStructures.Cola
 {
@@ -49,6 +51,19 @@ namespace AutoGestPro.DataStructures.Cola
                 temp = temp.Sig;
             }
             Console.WriteLine("NULL");
+        }
+
+        // === Nuevo método: retorna todos los servicios en la cola como una lista. ===
+        public List<Servicio> GetAllServices()
+        {
+            List<Servicio> lista = new List<Servicio>();
+            NodoServicio? temp = frente;
+            while (temp != null)
+            {
+                lista.Add(temp.Data);
+                temp = temp.Sig;
+            }
+            return lista;
         }
     }
 }

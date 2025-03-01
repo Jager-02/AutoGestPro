@@ -14,8 +14,6 @@ namespace AutoGestPro.DataStructures.ListaDoblementeEnlazada
             tail = null;
         }
 
-        // Método para insertar un vehículo en la lista doblemente enlazada.
-        // Se recibe: id, idUsuario, marca, modelo (año) y placa.
         public void Insertar(int id, int idUsuario, string marca, int modelo, string placa)
         {
             Node* nuevoNodo = (Node*)NativeMemory.Alloc((nuint)sizeof(Node));
@@ -31,6 +29,21 @@ namespace AutoGestPro.DataStructures.ListaDoblementeEnlazada
                 nuevoNodo->Prev = tail;
                 tail = nuevoNodo;
             }
+        }
+
+        /// <summary>
+        /// Busca un vehículo por ID y retorna el nodo si lo encuentra; de lo contrario, null.
+        /// </summary>
+        public Node* Buscar(int id)
+        {
+            Node* actual = head;
+            while (actual != null)
+            {
+                if (actual->Id == id)
+                    return actual;
+                actual = actual->Next;
+            }
+            return null;
         }
 
         public void Eliminar(int id)
@@ -87,5 +100,7 @@ namespace AutoGestPro.DataStructures.ListaDoblementeEnlazada
                 NativeMemory.Free(temp);
             }
         }
+
+        
     }
 }

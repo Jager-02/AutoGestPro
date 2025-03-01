@@ -38,6 +38,7 @@ namespace AutoGestPro.DataStructures.ListaCircular
         {
             if (head == null) return;
 
+            // Caso especial: solo un nodo
             if (head->Id == id && head->Next == head)
             {
                 Marshal.FreeHGlobal((IntPtr)head);
@@ -57,6 +58,7 @@ namespace AutoGestPro.DataStructures.ListaCircular
                     }
                     else
                     {
+                        // El nodo a eliminar es head, pero hay más de uno
                         Node* last = head;
                         while (last->Next != head)
                         {
@@ -87,6 +89,25 @@ namespace AutoGestPro.DataStructures.ListaCircular
                 Console.WriteLine(temp->ToString());
                 temp = temp->Next;
             } while (temp != head);
+        }
+
+        /// <summary>
+        /// Busca un nodo por ID. Retorna el puntero al nodo o null si no existe.
+        /// </summary>
+        public Node* Buscar(int id)
+        {
+            if (head == null)
+                return null;
+
+            Node* temp = head;
+            do
+            {
+                if (temp->Id == id)
+                    return temp;
+                temp = temp->Next;
+            } while (temp != head);
+
+            return null;
         }
 
         ~ListaCircular()

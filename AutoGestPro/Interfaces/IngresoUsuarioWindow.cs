@@ -1,15 +1,23 @@
 using Gtk;
 using System;
+using AutoGestPro.Business;
+using AutoGestPro.Models;
 
 namespace AutoGestPro.Interfaces
 {
     public class IngresoUsuarioWindow : Window
     {
-        public IngresoUsuarioWindow() : base("Ingreso de Usuario")
+        private MainWindow parent;
+        private UserManager userManager;
+        
+        public IngresoUsuarioWindow(MainWindow parent, UserManager userManager) : base("Ingreso de Usuario")
         {
+            this.parent = parent;
+            this.userManager = userManager;
+            
             SetDefaultSize(400, 300);
             SetPosition(WindowPosition.Center);
-            DeleteEvent += (o, args) => Hide();
+            DeleteEvent += (o, args) => { parent.Show(); Hide(); };
 
             Box vbox = new Box(Orientation.Vertical, 10);
             Add(vbox);
@@ -46,11 +54,11 @@ namespace AutoGestPro.Interfaces
             hboxCorreo.PackStart(entryCorreo, true, true, 5);
             vbox.PackStart(hboxCorreo, false, false, 5);
 
-            // Contrasenia
+            // Contraseña
             Box hboxPass = new Box(Orientation.Horizontal, 5);
-            Label lblPass = new Label("Contrasenia:");
+            Label lblPass = new Label("Contraseña:");
             Entry entryPass = new Entry();
-            entryPass.Visibility = false; // Oculta el texto
+            entryPass.Visibility = false;
             hboxPass.PackStart(lblPass, false, false, 5);
             hboxPass.PackStart(entryPass, true, true, 5);
             vbox.PackStart(hboxPass, false, false, 5);
@@ -58,12 +66,60 @@ namespace AutoGestPro.Interfaces
             // Botón Guardar
             Button btnGuardar = new Button("Guardar");
             vbox.PackStart(btnGuardar, false, false, 5);
-
             btnGuardar.Clicked += (sender, e) =>
             {
-                // Aquí llamas a la lógica para guardar el usuario
-                Console.WriteLine("Guardando usuario...");
-                Console.WriteLine($"ID: {entryId.Text}, Nombres: {entryNombres.Text}, Apellidos: {entryApellidos.Text}");
+                try
+                {
+                    int id = int.Parse(entryId.Text);
+                    string nombres = entryNombres.Text;
+                    string apellidos = entryApellidos.Text;
+                    string correo = entryCorreo.Text;
+                    string contrasenia = entryPass.Text;
+                    
+                    Usuario nuevoUsuario = new Usuario(id, nombres, apellidos, correo, contrasenia);
+                    userManager.AddUser(nuevoUsuario);
+                    
+                    // Imprimir automáticamente en consola todos los usuarios almacenados
+                    userManager.ShowUsers();
+                    
+                    MessageDialog md = new MessageDialog(
+                        this,
+                        DialogFlags.Modal,
+                        MessageType.Info,
+                        ButtonsType.Ok,
+                        "Usuario guardado exitosamente."
+                    );
+                    md.Run();
+                    md.Destroy();
+
+                    // Limpiar los campos para facilitar una nueva entrada
+                    entryId.Text = "";
+                    entryNombres.Text = "";
+                    entryApellidos.Text = "";
+                    entryCorreo.Text = "";
+                    entryPass.Text = "";
+                }
+                catch (Exception ex)
+                {
+                    MessageDialog mdError = new MessageDialog(
+                        this,
+                        DialogFlags.Modal,
+                        MessageType.Error,
+                        ButtonsType.Ok,
+                        "Error al guardar usuario: " + ex.Message
+                    );
+                    mdError.Run();
+                    mdError.Destroy();
+                }
+            };
+
+            // Botón Regresar
+            Button btnRegresar = new Button("Regresar");
+            vbox.PackStart(btnRegresar, false, false, 5);
+            btnRegresar.Clicked += (sender, e) =>
+            {
+                parent.Show();
+                Hide();
             };
 
             ShowAll();

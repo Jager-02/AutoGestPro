@@ -1,11 +1,14 @@
-using System.Runtime.CompilerServices;
+using System.Text.Json.Serialization;
 
 namespace AutoGestPro.Models
 {
     public class Repuesto
     {
         public int ID { get; set; }
+        
+        [JsonPropertyName("Repuesto")]
         public string Nombre_repuesto { get; set; }
+        
         public string Detalles { get; set; }
         public double Costo { get; set; }
 

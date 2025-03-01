@@ -6,8 +6,8 @@ namespace AutoGestPro.DataStructures.ListaCircular
     {
         public int Id;
         public fixed char RepuestoName[50];  // Nombre del repuesto
-        public fixed char Detalles[100];       // Detalles del repuesto
-        public fixed char Costo[20];           // Costo, en formato string
+        public fixed char Detalles[100];     // Detalles del repuesto
+        public fixed char Costo[20];         // Costo, en formato string
         public Node* Next;
 
         public Node(int id, string repuestoName, string detalles, string costo)
@@ -21,7 +21,7 @@ namespace AutoGestPro.DataStructures.ListaCircular
                 var destSpan = new Span<char>(ptr, 50);
                 var sourceSpan = repuestoName.AsSpan();
                 if (sourceSpan.Length > 50)
-                    sourceSpan = sourceSpan.Slice(0, 50);
+                    sourceSpan = sourceSpan[..50];
                 sourceSpan.CopyTo(destSpan);
             }
 
@@ -31,7 +31,7 @@ namespace AutoGestPro.DataStructures.ListaCircular
                 var destSpan = new Span<char>(ptr, 100);
                 var sourceSpan = detalles.AsSpan();
                 if (sourceSpan.Length > 100)
-                    sourceSpan = sourceSpan.Slice(0, 100);
+                    sourceSpan = sourceSpan[..100];
                 sourceSpan.CopyTo(destSpan);
             }
 
@@ -41,7 +41,7 @@ namespace AutoGestPro.DataStructures.ListaCircular
                 var destSpan = new Span<char>(ptr, 20);
                 var sourceSpan = costo.AsSpan();
                 if (sourceSpan.Length > 20)
-                    sourceSpan = sourceSpan.Slice(0, 20);
+                    sourceSpan = sourceSpan[..20];
                 sourceSpan.CopyTo(destSpan);
             }
         }
@@ -50,7 +50,10 @@ namespace AutoGestPro.DataStructures.ListaCircular
         {
             fixed (char* ptrRepuesto = RepuestoName, ptrDetalles = Detalles, ptrCosto = Costo)
             {
-                return $"ID: {Id}, Repuesto: {new string(ptrRepuesto)}, Detalles: {new string(ptrDetalles)}, Costo: Q{new string(ptrCosto)}";
+                string nombre = new string(ptrRepuesto).TrimEnd('\0');
+                string desc = new string(ptrDetalles).TrimEnd('\0');
+                string cost = new string(ptrCosto).TrimEnd('\0');
+                return $"ID: {Id}, Repuesto: {nombre}, Detalles: {desc}, Costo: Q{cost}";
             }
         }
     }

@@ -7,9 +7,8 @@ using AutoGestPro.DataStructures.ListaCircular;
 
 namespace AutoGestPro.Business
 {
-    public class RepuestoManager
+    public unsafe class RepuestoManager
     {
-        // Utilizamos la lista circular ya implementada para almacenar repuestos
         private ListaCircular repuestos;
 
         public RepuestoManager()
@@ -17,27 +16,21 @@ namespace AutoGestPro.Business
             repuestos = new ListaCircular();
         }
 
-        // Método para agregar un repuesto manualmente
         public void AddRepuesto(Repuesto rep)
         {
-            // Convertimos los datos del objeto Repuesto a los parámetros esperados por la lista circular
-            // Nota: El campo "Costo" se convierte a string para ajustarse al parámetro 'direccion'
             repuestos.Insertar(rep.ID, rep.Nombre_repuesto, rep.Detalles, rep.Costo.ToString());
         }
 
-        // Método para eliminar un repuesto por su ID
         public void RemoveRepuesto(int id)
         {
             repuestos.Eliminar(id);
         }
 
-        // Método para mostrar todos los repuestos en la lista circular
         public void ShowRepuestos()
         {
             repuestos.Mostrar();
         }
 
-        // Método para cargar repuestos desde un archivo JSON
         public void LoadRepuestosFromJSON(string filePath)
         {
             try
@@ -61,6 +54,23 @@ namespace AutoGestPro.Business
             {
                 Console.WriteLine("Error al leer el archivo JSON: " + ex.Message);
             }
+        }
+
+        /// <summary>
+        /// Retorna un Repuesto? (null si no existe) buscando en la lista circular.
+        /// </summary>
+        public Repuesto? BuscarRepuesto(int id)
+        {
+            var nodo = repuestos.Buscar(id);
+            if (nodo == null)
+                return null;
+
+            // Extraer la información del nodo
+            string nombre = new string(nodo->RepuestoName).TrimEnd('\0');
+            string detalles = new string(nodo->Detalles).TrimEnd('\0');
+            double costo = double.Parse(new string(nodo->Costo).TrimEnd('\0'));
+
+            return new Repuesto(nodo->Id, nombre, detalles, costo);
         }
     }
 }

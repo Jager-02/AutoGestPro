@@ -7,7 +7,7 @@ using AutoGestPro.Models;
 
 namespace AutoGestPro.Business
 {
-    public class VehicleManager
+    public unsafe class VehicleManager
     {
         private ListaDoblementeEnlazada vehiculos;
 
@@ -16,7 +16,6 @@ namespace AutoGestPro.Business
             vehiculos = new ListaDoblementeEnlazada();
         }
 
-        // Carga masiva desde JSON
         public void LoadVehiclesFromJSON(string filePath)
         {
             try
@@ -42,26 +41,41 @@ namespace AutoGestPro.Business
             }
         }
 
-        // Insertar un vehículo en la lista doblemente enlazada
         public void InsertVehicle(Vehiculo vehiculo)
         {
-            // Ajustamos la llamada a Insertar según la nueva firma
             vehiculos.Insertar(
-                vehiculo.ID,          // int id
-                vehiculo.ID_Usuario,  // int idUsuario
-                vehiculo.Marca,       // string marca
-                vehiculo.Modelo,      // int modelo (el año)
-                vehiculo.Placa        // string placa
+                vehiculo.ID,
+                vehiculo.ID_Usuario,
+                vehiculo.Marca,
+                vehiculo.Modelo,
+                vehiculo.Placa
             );
         }
 
-        // Mostrar los vehículos
+        /// <summary>
+        /// Retorna un Vehiculo? si se encuentra el ID en la lista, de lo contrario null.
+        /// </summary>
+        public Vehiculo? BuscarVehiculo(int id)
+        {
+            var nodo = vehiculos.Buscar(id);
+            if (nodo == null) return null;
+
+            // Extraer datos del nodo
+            string marca = new string(nodo->Marca).TrimEnd('\0');
+            string modeloStr = new string(nodo->Modelo).TrimEnd('\0');
+            string placa = new string(nodo->Placa).TrimEnd('\0');
+
+            int idUsuario = nodo->Id_Usuario;
+            int modelo = int.Parse(modeloStr);
+
+            return new Vehiculo(nodo->Id, idUsuario, marca, modelo, placa);
+        }
+
         public void ShowVehicles()
         {
             vehiculos.Mostrar();
         }
 
-        // Eliminar vehículo por ID
         public void RemoveVehicle(int id)
         {
             vehiculos.Eliminar(id);
