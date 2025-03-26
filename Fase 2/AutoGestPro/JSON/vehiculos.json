@@ -1,0 +1,17 @@
+[
+    {
+      "Id": 1,
+      "IdUsuario": 1,
+      "Marca": "Toyota",
+      "Modelo": 2015,
+      "Placa": "T123ABC"
+    },
+    {
+      "Id": 2,
+      "IdUsuario": 2,
+      "Marca": "Honda",
+      "Modelo": 2018,
+      "Placa": "H456XYZ"
+    }
+  ]
+  

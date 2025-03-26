@@ -1,0 +1,21 @@
+[
+    {
+      "Id": 1,
+      "Nombre": "Filtro de Aceite",
+      "Detalles": "Filtro para motor 1.8L",
+      "Costo": 75.50
+    },
+    {
+      "Id": 2,
+      "Nombre": "Bujía NGK",
+      "Detalles": "Compatible con motor VTEC",
+      "Costo": 45.00
+    },
+    {
+      "Id": 3,
+      "Nombre": "Pastillas de Freno",
+      "Detalles": "Delanteras para Toyota Corolla",
+      "Costo": 120.00
+    }
+  ]
+  
