@@ -1,158 +1,98 @@
 using System;
-using AutoGestPro.Estructuras;
-using AutoGestPro.Estructuras.ListaSimple;
-using AutoGestPro.Estructuras.ListaDoblementeEnlazada;
 using AutoGestPro.Entidades;
+using System.Collections.Generic;
 
-namespace AutoGestPro.Estructuras
+namespace AutoGestPro.Estructuras.ArbolAVL
 {
     public class NodoAVL
     {
         public Repuesto Valor;
-        public NodoAVL Izquierda;
-        public NodoAVL Derecha;
+        public NodoAVL? Izquierda;
+        public NodoAVL? Derecha;
         public int Altura;
 
         public NodoAVL(Repuesto valor)
         {
             Valor = valor;
-            Izquierda = null;
-            Derecha = null;
             Altura = 1;
         }
     }
 
     public class ArbolAVL
     {
-        private NodoAVL raiz;
+        private NodoAVL? raiz;
 
-        public ArbolAVL()
+        private int ObtenerAltura(NodoAVL? nodo)
         {
-            raiz = null;
+            return nodo?.Altura ?? 0;
         }
 
-        private int ObtenerAltura(NodoAVL nodo)
-        {
-            return nodo == null ? 0 : nodo.Altura;
-        }
-
-        private int ObtenerFactorBalance(NodoAVL nodo)
+        private int ObtenerBalance(NodoAVL? nodo)
         {
             return nodo == null ? 0 : ObtenerAltura(nodo.Izquierda) - ObtenerAltura(nodo.Derecha);
         }
 
-        private void ActualizarAltura(NodoAVL nodo)
-        {
-            nodo.Altura = Math.Max(ObtenerAltura(nodo.Izquierda), ObtenerAltura(nodo.Derecha)) + 1;
-        }
-
         private NodoAVL RotarDerecha(NodoAVL y)
         {
-            NodoAVL x = y.Izquierda;
-            NodoAVL T2 = x.Derecha;
+            NodoAVL x = y.Izquierda!;
+            NodoAVL T2 = x.Derecha!;
 
             x.Derecha = y;
             y.Izquierda = T2;
 
-            ActualizarAltura(y);
-            ActualizarAltura(x);
+            y.Altura = Math.Max(ObtenerAltura(y.Izquierda), ObtenerAltura(y.Derecha)) + 1;
+            x.Altura = Math.Max(ObtenerAltura(x.Izquierda), ObtenerAltura(x.Derecha)) + 1;
 
             return x;
         }
 
         private NodoAVL RotarIzquierda(NodoAVL x)
         {
-            NodoAVL y = x.Derecha;
-            NodoAVL T2 = y.Izquierda;
+            NodoAVL y = x.Derecha!;
+            NodoAVL T2 = y.Izquierda!;
 
             y.Izquierda = x;
             x.Derecha = T2;
 
-            ActualizarAltura(x);
-            ActualizarAltura(y);
+            x.Altura = Math.Max(ObtenerAltura(x.Izquierda), ObtenerAltura(x.Derecha)) + 1;
+            y.Altura = Math.Max(ObtenerAltura(y.Izquierda), ObtenerAltura(y.Derecha)) + 1;
 
             return y;
         }
 
-        // -------------------- INSERCIÓN ---------------------
-        public void Insertar(Repuesto repuesto)
+        public void Insertar(Repuesto valor)
         {
-            raiz = InsertarRecursivo(raiz, repuesto);
+            raiz = Insertar(raiz, valor);
         }
 
-        private NodoAVL InsertarRecursivo(NodoAVL nodo, Repuesto repuesto)
+        private NodoAVL Insertar(NodoAVL? nodo, Repuesto valor)
         {
             if (nodo == null)
-                return new NodoAVL(repuesto);
+                return new NodoAVL(valor);
 
-            if (repuesto.Id < nodo.Valor.Id)
-                nodo.Izquierda = InsertarRecursivo(nodo.Izquierda, repuesto);
-            else if (repuesto.Id > nodo.Valor.Id)
-                nodo.Derecha = InsertarRecursivo(nodo.Derecha, repuesto);
+            if (valor.Id < nodo.Valor.Id)
+                nodo.Izquierda = Insertar(nodo.Izquierda, valor);
+            else if (valor.Id > nodo.Valor.Id)
+                nodo.Derecha = Insertar(nodo.Derecha, valor);
             else
-                return nodo; // Duplicado
+                return nodo;
 
-            ActualizarAltura(nodo);
-            return Balancear(nodo, repuesto.Id);
-        }
+            nodo.Altura = 1 + Math.Max(ObtenerAltura(nodo.Izquierda), ObtenerAltura(nodo.Derecha));
+            int balance = ObtenerBalance(nodo);
 
-        // -------------------- ELIMINACIÓN ---------------------
-        public void Eliminar(int id)
-        {
-            raiz = EliminarRecursivo(raiz, id);
-        }
-
-        private NodoAVL EliminarRecursivo(NodoAVL nodo, int id)
-        {
-            if (nodo == null) return null;
-
-            if (id < nodo.Valor.Id)
-                nodo.Izquierda = EliminarRecursivo(nodo.Izquierda, id);
-            else if (id > nodo.Valor.Id)
-                nodo.Derecha = EliminarRecursivo(nodo.Derecha, id);
-            else
-            {
-                // Nodo con un solo hijo o sin hijos
-                if (nodo.Izquierda == null)
-                    return nodo.Derecha;
-                else if (nodo.Derecha == null)
-                    return nodo.Izquierda;
-
-                // Nodo con dos hijos: buscar el sucesor in-order
-                NodoAVL sucesor = ObtenerMinimo(nodo.Derecha);
-                nodo.Valor = sucesor.Valor;
-                nodo.Derecha = EliminarRecursivo(nodo.Derecha, sucesor.Valor.Id);
-            }
-
-            ActualizarAltura(nodo);
-            return Balancear(nodo, id);
-        }
-
-        private NodoAVL ObtenerMinimo(NodoAVL nodo)
-        {
-            while (nodo.Izquierda != null)
-                nodo = nodo.Izquierda;
-            return nodo;
-        }
-
-        // -------------------- BALANCEO ---------------------
-        private NodoAVL Balancear(NodoAVL nodo, int id)
-        {
-            int balance = ObtenerFactorBalance(nodo);
-
-            if (balance > 1 && id < nodo.Izquierda.Valor.Id)
+            if (balance > 1 && valor.Id < nodo.Izquierda!.Valor.Id)
                 return RotarDerecha(nodo);
 
-            if (balance < -1 && id > nodo.Derecha.Valor.Id)
+            if (balance < -1 && valor.Id > nodo.Derecha!.Valor.Id)
                 return RotarIzquierda(nodo);
 
-            if (balance > 1 && id > nodo.Izquierda.Valor.Id)
+            if (balance > 1 && valor.Id > nodo.Izquierda!.Valor.Id)
             {
                 nodo.Izquierda = RotarIzquierda(nodo.Izquierda);
                 return RotarDerecha(nodo);
             }
 
-            if (balance < -1 && id < nodo.Derecha.Valor.Id)
+            if (balance < -1 && valor.Id < nodo.Derecha!.Valor.Id)
             {
                 nodo.Derecha = RotarDerecha(nodo.Derecha);
                 return RotarIzquierda(nodo);
@@ -161,79 +101,118 @@ namespace AutoGestPro.Estructuras
             return nodo;
         }
 
-        // -------------------- BÚSQUEDA ---------------------
-        public Repuesto Buscar(int id)
-        {
-            NodoAVL nodo = BuscarRecursivo(raiz, id);
-            return nodo?.Valor;
-        }
-
-        private NodoAVL BuscarRecursivo(NodoAVL nodo, int id)
-        {
-            if (nodo == null || nodo.Valor.Id == id)
-                return nodo;
-
-            if (id < nodo.Valor.Id)
-                return BuscarRecursivo(nodo.Izquierda, id);
-            else
-                return BuscarRecursivo(nodo.Derecha, id);
-        }
-
-        // -------------------- RECORRIDOS ---------------------
         public void RecorridoInOrden()
         {
-            Console.WriteLine("Recorrido InOrden:");
-            RecorridoInOrdenRec(raiz);
-            Console.WriteLine();
+            RecorridoInOrden(raiz);
+        }
+
+        private void RecorridoInOrden(NodoAVL? nodo)
+        {
+            if (nodo != null)
+            {
+                RecorridoInOrden(nodo.Izquierda);
+                Console.WriteLine(nodo.Valor);
+                RecorridoInOrden(nodo.Derecha);
+            }
         }
 
         public void RecorridoPreOrden()
         {
-            Console.WriteLine("Recorrido PreOrden:");
-            RecorridoPreOrdenRec(raiz);
-            Console.WriteLine();
+            RecorridoPreOrden(raiz);
+        }
+
+        private void RecorridoPreOrden(NodoAVL? nodo)
+        {
+            if (nodo != null)
+            {
+                Console.WriteLine(nodo.Valor);
+                RecorridoPreOrden(nodo.Izquierda);
+                RecorridoPreOrden(nodo.Derecha);
+            }
         }
 
         public void RecorridoPostOrden()
         {
-            Console.WriteLine("Recorrido PostOrden:");
-            RecorridoPostOrdenRec(raiz);
-            Console.WriteLine();
+            RecorridoPostOrden(raiz);
         }
 
-        private void RecorridoInOrdenRec(NodoAVL nodo)
+        private void RecorridoPostOrden(NodoAVL? nodo)
         {
             if (nodo != null)
             {
-                RecorridoInOrdenRec(nodo.Izquierda);
-                MostrarRepuesto(nodo.Valor);
-                RecorridoInOrdenRec(nodo.Derecha);
+                RecorridoPostOrden(nodo.Izquierda);
+                RecorridoPostOrden(nodo.Derecha);
+                Console.WriteLine(nodo.Valor);
             }
         }
 
-        private void RecorridoPreOrdenRec(NodoAVL nodo)
+        // ✅ NUEVOS MÉTODOS PARA INTERFAZ
+        public List<Repuesto> ObtenerInOrden()
+        {
+            List<Repuesto> lista = new List<Repuesto>();
+            LlenarInOrden(raiz, lista);
+            return lista;
+        }
+
+        private void LlenarInOrden(NodoAVL? nodo, List<Repuesto> lista)
         {
             if (nodo != null)
             {
-                MostrarRepuesto(nodo.Valor);
-                RecorridoPreOrdenRec(nodo.Izquierda);
-                RecorridoPreOrdenRec(nodo.Derecha);
+                LlenarInOrden(nodo.Izquierda, lista);
+                lista.Add(nodo.Valor);
+                LlenarInOrden(nodo.Derecha, lista);
             }
         }
 
-        private void RecorridoPostOrdenRec(NodoAVL nodo)
+        public List<Repuesto> ObtenerPreOrden()
+        {
+            List<Repuesto> lista = new List<Repuesto>();
+            LlenarPreOrden(raiz, lista);
+            return lista;
+        }
+
+        private void LlenarPreOrden(NodoAVL? nodo, List<Repuesto> lista)
         {
             if (nodo != null)
             {
-                RecorridoPostOrdenRec(nodo.Izquierda);
-                RecorridoPostOrdenRec(nodo.Derecha);
-                MostrarRepuesto(nodo.Valor);
+                lista.Add(nodo.Valor);
+                LlenarPreOrden(nodo.Izquierda, lista);
+                LlenarPreOrden(nodo.Derecha, lista);
             }
         }
 
-        private void MostrarRepuesto(Repuesto r)
+        public List<Repuesto> ObtenerPostOrden()
         {
-            Console.WriteLine($"ID: {r.Id}, Nombre: {r.Nombre}, Detalles: {r.Detalles}, Costo: Q{r.Costo}");
+            List<Repuesto> lista = new List<Repuesto>();
+            LlenarPostOrden(raiz, lista);
+            return lista;
+        }
+
+        public NodoAVL? BuscarNodoPorId(int id)
+        {
+            return BuscarNodoPorId(raiz, id);
+        }
+
+        private NodoAVL? BuscarNodoPorId(NodoAVL? nodo, int id)
+        {
+            if (nodo == null)
+                return null;
+
+            if (id == nodo.Valor.Id)
+                return nodo;
+            else if (id < nodo.Valor.Id)
+                return BuscarNodoPorId(nodo.Izquierda, id);
+            else
+                return BuscarNodoPorId(nodo.Derecha, id);
+        }
+        private void LlenarPostOrden(NodoAVL? nodo, List<Repuesto> lista)
+        {
+            if (nodo != null)
+            {
+                LlenarPostOrden(nodo.Izquierda, lista);
+                LlenarPostOrden(nodo.Derecha, lista);
+                lista.Add(nodo.Valor);
+            }
         }
     }
 }

@@ -6,6 +6,7 @@ using AutoGestPro.Entidades;
 using AutoGestPro.Estructuras;
 using AutoGestPro.Estructuras.ListaSimple;
 using AutoGestPro.Estructuras.ListaDoblementeEnlazada;
+using AutoGestPro.Estructuras.ArbolAVL;
 
 namespace AutoGestPro.Utils
 {

@@ -1,25 +1,33 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
 namespace AutoGestPro.Entidades
 {
     public class Servicio
     {
         public int Id { get; set; }
-        public int IdRepuesto { get; set; }
+
+        // ✅ Ahora puede contener múltiples repuestos
+        public List<Repuesto> Repuestos { get; set; } = new();
+
         public int IdVehiculo { get; set; }
         public string Detalles { get; set; }
-        public double Costo { get; set; }
 
-        public Servicio(int id, int idRepuesto, int idVehiculo, string detalles, double costo)
+        // ✅ Total calculado automáticamente
+        public double Total => Repuestos.Sum(r => r.Costo);
+
+        public Servicio(int id, List<Repuesto> repuestos, int idVehiculo, string detalles)
         {
             Id = id;
-            IdRepuesto = idRepuesto;
+            Repuestos = repuestos;
             IdVehiculo = idVehiculo;
             Detalles = detalles;
-            Costo = costo;
         }
 
         public override string ToString()
         {
-            return $"Servicio {Id} - Vehículo {IdVehiculo} / Repuesto {IdRepuesto} - Q{Costo}";
+            return $"Servicio {Id} - Vehículo: {IdVehiculo} - Total: Q{Total:0.00}";
         }
     }
 }

@@ -3,6 +3,7 @@ namespace AutoGestPro.Core
     using AutoGestPro.Estructuras;
     using AutoGestPro.Estructuras.ListaSimple;
     using AutoGestPro.Estructuras.ListaDoblementeEnlazada;
+    using AutoGestPro.Estructuras.ArbolAVL;
     using AutoGestPro.Entidades;
 
     public class EstructuraDatos
@@ -12,6 +13,9 @@ namespace AutoGestPro.Core
         public ArbolAVL RepuestosAVL { get; private set; }
         public ArbolBinarioBusqueda Servicios { get; private set; }
         public BTree Facturas { get; private set; }
+        public List<Sesion> Sesiones { get; set; } = new();
+
+        public string UsuarioActual { get; set; } = "";        
 
         public EstructuraDatos()
         {

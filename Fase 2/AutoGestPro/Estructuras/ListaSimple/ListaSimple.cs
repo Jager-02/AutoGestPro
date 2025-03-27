@@ -102,5 +102,17 @@ namespace AutoGestPro.Estructuras.ListaSimple
             }
             return default;
         }
+
+        public List<T> ObtenerTodos()
+        {
+            List<T> lista = new List<T>();
+            Nodo<T>? temp = cabeza;
+            while (temp != null)
+            {
+                lista.Add(temp.Data);
+                temp = temp.Sig;
+            }
+            return lista;
+        }
     }
 }

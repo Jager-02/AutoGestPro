@@ -1,8 +1,10 @@
 using Gtk;
 using AutoGestPro.Core;
 using System;
+using AutoGestPro.Entidades;
 
 namespace AutoGestPro.Interfaces
+
 {
     public class LoginWindow : Window
     {
@@ -51,6 +53,9 @@ namespace AutoGestPro.Interfaces
             if (usuario != null)
             {
                 //Regresar a "admin@usac.com" luego de terminar las pruebas
+                sistema.UsuarioActual = usuario.Correo;
+                sistema.Sesiones.Add(new Sesion(sistema.UsuarioActual));
+
                 if (usuario.Correo.Equals("admin", StringComparison.OrdinalIgnoreCase))
                 {
                     MessageDialog dialog = new MessageDialog(this,
@@ -66,11 +71,12 @@ namespace AutoGestPro.Interfaces
                 {
                     MessageDialog dialog = new MessageDialog(this,
                         DialogFlags.Modal, MessageType.Info, ButtonsType.Ok,
-                        $"👤 Bienvenido, {usuario.Nombres}. (Funcionalidad de usuario en construcción)");
+                        $"👤 Bienvenido, {usuario.Nombres}.");
                     dialog.Run();
                     dialog.Destroy();
 
-                    // Aquí podrías luego abrir MenuUsuario
+                    new MenuUsuario(sistema);
+                    Hide();
                 }
             }
             else

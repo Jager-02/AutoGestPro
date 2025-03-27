@@ -2,6 +2,8 @@ using Gtk;
 using System;
 using AutoGestPro.Core;
 using AutoGestPro.Entidades;
+using AutoGestPro.Entidades;
+
 
 namespace AutoGestPro.Interfaces
 {
@@ -15,7 +17,15 @@ namespace AutoGestPro.Interfaces
 
             SetDefaultSize(400, 600);
             SetPosition(WindowPosition.Center);
-            DeleteEvent += delegate { Application.Quit(); };
+            DeleteEvent += (o, args) =>
+            {
+                var sesion = sistema.Sesiones.LastOrDefault(s => s.Usuario == sistema.UsuarioActual && s.Salida == null);
+                if (sesion != null)
+                    sesion.CerrarSesion();
+
+                new LoginWindow(sistema);
+                Destroy();
+            };
 
             VBox vbox = new VBox { Spacing = 12 };
 
@@ -36,44 +46,28 @@ namespace AutoGestPro.Interfaces
                 new GestionEntidadesWindow(sistema);
             };
 
-            Button btnRepuestos = new Button("🛠️ Actualización de Repuestos");
-            btnRepuestos.Clicked += (s, e) =>
+            Button btnVisualizarRepuestos = new Button("🧾 Visualización de Repuestos");
+            btnVisualizarRepuestos.Clicked += (s, e) =>
             {
-                MessageDialog msg = new MessageDialog(this, DialogFlags.Modal, MessageType.Info, ButtonsType.Ok,
-                    "👉 Aquí se podrá actualizar información de repuestos.");
-                msg.Run();
-                msg.Destroy();
-
-                // new RepuestosWindow(sistema);
-            };
-
-            Button btnVisualizar = new Button("🔍 Visualización de Repuestos");
-            btnVisualizar.Clicked += (s, e) =>
-            {
-                sistema.RepuestosAVL.RecorridoInOrden();
-                MostrarMensaje("🧩 Repuestos impresos en consola (InOrden)");
+                new RepuestosTablaWindow(sistema);
             };
 
             Button btnServicio = new Button("⚙️ Generar Servicios");
             btnServicio.Clicked += (s, e) =>
             {
-                MessageDialog msg = new MessageDialog(this, DialogFlags.Modal, MessageType.Info, ButtonsType.Ok,
-                    "👉 Aquí se creará un servicio y su factura.");
-                msg.Run();
-                msg.Destroy();
-
-                // new ServiciosWindow(sistema);
+                new GenerarServicioWindow(sistema);
             };
 
+            Button btnVerFacturas = new Button("📑 Ver Facturas");
+            btnVerFacturas.Clicked += (s, e) =>
+            {
+                new FacturasTablaWindow(sistema);
+            };
+            
             Button btnLogs = new Button("📋 Control de Logueo");
             btnLogs.Clicked += (s, e) =>
             {
-                MessageDialog msg = new MessageDialog(this, DialogFlags.Modal, MessageType.Info, ButtonsType.Ok,
-                    "👉 Aquí se mostrará y exportará el log de accesos.");
-                msg.Run();
-                msg.Destroy();
-
-                // new LogsWindow(sistema);
+                new ControlLogueoWindow(sistema);
             };
 
             Button btnReportes = new Button("📊 Generar Reportes");
@@ -88,12 +82,20 @@ namespace AutoGestPro.Interfaces
             };
 
             Button btnSalir = new Button("🚪 Salir");
-            btnSalir.Clicked += (s, e) => Application.Quit();
+            btnSalir.Clicked += (s, e) =>
+            {
+                var sesion = sistema.Sesiones.LastOrDefault(s => s.Usuario == sistema.UsuarioActual && s.Salida == null);
+                if (sesion != null)
+                    sesion.CerrarSesion();
+
+                new LoginWindow(sistema);
+                Destroy(); // Cierra la ventana actual
+            };
 
             // Agregar todos los botones al VBox
             foreach (var btn in new[] {
-                btnCargas, btnGestion, btnRepuestos, btnVisualizar,
-                btnServicio, btnLogs, btnReportes, btnSalir
+                btnCargas, btnGestion, btnVisualizarRepuestos,
+                btnServicio, btnVerFacturas,btnLogs, btnReportes, btnSalir
             })
             {
                 vbox.PackStart(btn, false, false, 5);

@@ -178,5 +178,31 @@ namespace AutoGestPro.Estructuras
             foreach (var child in nodo.Children)
                 ObtenerTodasRecursivo(child, lista);
         }
+
+        public int GenerarNuevoId()
+        {
+            return MaximoId(root) + 1;
+        }
+
+        private int MaximoId(BTreeNode? node)
+        {
+            if (node == null) return 0;
+
+            int max = node.Keys.Count > 0 ? node.Keys.Max(f => f.Id) : 0;
+
+            foreach (var child in node.Children)
+            {
+                int maxChild = MaximoId(child);
+                if (maxChild > max)
+                    max = maxChild;
+            }
+
+            return max;
+        }
+
+        public List<Factura> ListarTodo()
+        {
+            return ObtenerTodas();
+        }
     }
 }

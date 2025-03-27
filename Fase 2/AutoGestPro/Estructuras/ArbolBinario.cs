@@ -121,7 +121,30 @@ namespace AutoGestPro.Estructuras
 
         private void MostrarServicio(Servicio s)
         {
-            Console.WriteLine($"ID: {s.Id}, Vehículo: {s.IdVehiculo}, Repuesto: {s.IdRepuesto}, Detalles: {s.Detalles}, Costo: Q{s.Costo}");
+            Console.WriteLine($"ID: {s.Id}, Vehículo: {s.IdVehiculo}, Detalles: {s.Detalles}");
+
+            Console.WriteLine("🔧 Repuestos utilizados:");
+            foreach (var r in s.Repuestos)
+            {
+                Console.WriteLine($"  • {r.Nombre} - Q{r.Costo:0.00}");
+            }
+
+            Console.WriteLine($"💰 Total: Q{s.Total:0.00}");
+        }
+        public int GenerarNuevoId()
+        {
+            return MaximoId(raiz) + 1;
+        }
+
+        private int MaximoId(NodoBinario? nodo)
+        {
+            if (nodo == null) return 0;
+            return Math.Max(nodo.Valor.Id, Math.Max(MaximoId(nodo.Izquierda), MaximoId(nodo.Derecha)));
+        }
+
+        public Servicio? BuscarPorId(int id)
+        {
+            return Buscar(id);
         }
     }
 }
