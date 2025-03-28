@@ -1,6 +1,7 @@
 using Gtk;
 using AutoGestPro.Core;
 using AutoGestPro.Entidades;
+using AutoGestPro.Interfaces;
 
 namespace AutoGestPro.Interfaces
 {
@@ -31,9 +32,33 @@ namespace AutoGestPro.Interfaces
             vbox.PackStart(titulo, false, false, 10);
 
             Button btnInsertarVehiculo = new Button("🚙 Insertar Vehículo");
+            
+            btnInsertarVehiculo.Clicked += (s, e) =>
+            {
+                new InsertarVehiculoWindow(sistema);
+            };
+
             Button btnVerServicios = new Button("🧾 Visualización de Servicios");
+
+            btnVerServicios.Clicked += (s, e) =>
+            {
+                new ServiciosTablaWindow(sistema);
+            };
+
             Button btnVerFacturas = new Button("📄 Visualización de Facturas");
+
+            btnVerFacturas.Clicked += (s, e) =>
+            {
+                new FacturasTablaWindowUsuario(sistema);
+            };
+
             Button btnCancelarFactura = new Button("❌ Cancelar Facturas");
+
+            btnCancelarFactura.Clicked += (s, e) =>
+            {
+                new CancelarFacturaWindow(sistema);
+            };
+
             Button btnSalir = new Button("Salir");
 
             btnSalir.Clicked += (s, e) => CerrarSesion();

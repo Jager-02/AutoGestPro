@@ -1,21 +1,62 @@
 [
-    {
-      "Id": 1,
-      "Nombre": "Filtro de Aceite",
-      "Detalles": "Filtro para motor 1.8L",
-      "Costo": 75.50
-    },
-    {
-      "Id": 2,
-      "Nombre": "Bujía NGK",
-      "Detalles": "Compatible con motor VTEC",
-      "Costo": 45.00
-    },
-    {
-      "Id": 3,
-      "Nombre": "Pastillas de Freno",
-      "Detalles": "Delanteras para Toyota Corolla",
-      "Costo": 120.00
-    }
-  ]
-  
+  {
+    "Id": 1,
+    "Nombre": "Filtro de Aceite",
+    "Detalles": "Filtro para motor 1.8L",
+    "Costo": 75.50
+  },
+  {
+    "Id": 2,
+    "Nombre": "Bujía NGK",
+    "Detalles": "Compatible con motor VTEC",
+    "Costo": 45.00
+  },
+  {
+    "Id": 3,
+    "Nombre": "Pastillas de Freno",
+    "Detalles": "Delanteras para Toyota Corolla",
+    "Costo": 120.00
+  },
+  {
+    "Id": 4,
+    "Nombre": "Radiador de Aluminio",
+    "Detalles": "Con doble ventilador",
+    "Costo": 560.00
+  },
+  {
+    "Id": 5,
+    "Nombre": "Aceite Sintético 5W-30",
+    "Detalles": "Envase de 4L",
+    "Costo": 210.00
+  },
+  {
+    "Id": 6,
+    "Nombre": "Amortiguador Trasero",
+    "Detalles": "Para SUV 4x4",
+    "Costo": 340.75
+  },
+  {
+    "Id": 7,
+    "Nombre": "Lámpara LED",
+    "Detalles": "Para faro delantero H7",
+    "Costo": 89.99
+  },
+  {
+    "Id": 8,
+    "Nombre": "Batería 12V 65Ah",
+    "Detalles": "Libre de mantenimiento",
+    "Costo": 690.00
+  },
+  {
+    "Id": 9,
+    "Nombre": "Sensor de Oxígeno",
+    "Detalles": "Para Honda Civic 2012",
+    "Costo": 155.00
+  },
+  {
+    "Id": 10,
+    "Nombre": "Filtro de Aire",
+    "Detalles": "Para Chevrolet Aveo",
+    "Costo": 60.00
+  }
+]

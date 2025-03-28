@@ -14,7 +14,6 @@ namespace AutoGestPro.Core
         public ArbolBinarioBusqueda Servicios { get; private set; }
         public BTree Facturas { get; private set; }
         public List<Sesion> Sesiones { get; set; } = new();
-
         public string UsuarioActual { get; set; } = "";        
 
         public EstructuraDatos()
@@ -24,6 +23,12 @@ namespace AutoGestPro.Core
             RepuestosAVL = new ArbolAVL();
             Servicios = new ArbolBinarioBusqueda();
             Facturas = new BTree();
+        }
+
+        public int ObtenerIdUsuarioActual()
+        {
+            var usuario = Usuarios.Buscar(u => u.Correo.Equals(UsuarioActual, StringComparison.OrdinalIgnoreCase));
+            return usuario != null ? usuario.Id : -1;
         }
     }
 }

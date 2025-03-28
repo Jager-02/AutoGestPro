@@ -214,5 +214,30 @@ namespace AutoGestPro.Estructuras.ArbolAVL
                 lista.Add(nodo.Valor);
             }
         }
+
+        public string GenerarNodosDot()
+        {
+            return GenerarNodosDot(raiz);
+        }
+
+        private string GenerarNodosDot(NodoAVL? nodo)
+        {
+            string resultado = "";
+            if (nodo != null)
+            {
+                resultado += $"nodo{nodo.Valor.Id} [label=\"{nodo.Valor.Nombre}\\n{nodo.Valor.Detalles}\\nQ{nodo.Valor.Costo}\"];\n";
+                if (nodo.Izquierda != null)
+                {
+                    resultado += $"nodo{nodo.Valor.Id} -> nodo{nodo.Izquierda.Valor.Id};\n";
+                    resultado += GenerarNodosDot(nodo.Izquierda);
+                }
+                if (nodo.Derecha != null)
+                {
+                    resultado += $"nodo{nodo.Valor.Id} -> nodo{nodo.Derecha.Valor.Id};\n";
+                    resultado += GenerarNodosDot(nodo.Derecha);
+                }
+            }
+            return resultado;
+        }       
     }
 }

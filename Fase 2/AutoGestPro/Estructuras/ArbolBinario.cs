@@ -146,5 +146,61 @@ namespace AutoGestPro.Estructuras
         {
             return Buscar(id);
         }
+
+        public List<Servicio> ObtenerInOrden()
+        {
+            List<Servicio> lista = new();
+            InOrden(raiz, lista);
+            return lista;
+        }
+
+        public List<Servicio> ObtenerPreOrden()
+        {
+            List<Servicio> lista = new();
+            PreOrden(raiz, lista);
+            return lista;
+        }
+
+        public List<Servicio> ObtenerPostOrden()
+        {
+            List<Servicio> lista = new();
+            PostOrden(raiz, lista);
+            return lista;
+        }
+
+        private void InOrden(NodoBinario nodo, List<Servicio> lista)
+        {
+            if (nodo != null)
+            {
+                InOrden(nodo.Izquierda, lista);
+                lista.Add(nodo.Valor);
+                InOrden(nodo.Derecha, lista);
+            }
+        }
+
+        private void PreOrden(NodoBinario nodo, List<Servicio> lista)
+        {
+            if (nodo != null)
+            {
+                lista.Add(nodo.Valor);
+                PreOrden(nodo.Izquierda, lista);
+                PreOrden(nodo.Derecha, lista);
+            }
+        }
+
+        private void PostOrden(NodoBinario nodo, List<Servicio> lista)
+        {
+            if (nodo != null)
+            {
+                PostOrden(nodo.Izquierda, lista);
+                PostOrden(nodo.Derecha, lista);
+                lista.Add(nodo.Valor);
+            }
+        }
+
+        public bool ExisteId(int id)
+        {
+            return BuscarPorId(id) != null;
+        }
     }
 }

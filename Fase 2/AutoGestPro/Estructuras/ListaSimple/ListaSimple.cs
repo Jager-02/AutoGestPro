@@ -114,5 +114,10 @@ namespace AutoGestPro.Estructuras.ListaSimple
             }
             return lista;
         }
+
+        public Nodo<T>? ObtenerCabeza()
+        {
+            return cabeza;
+        }
     }
 }

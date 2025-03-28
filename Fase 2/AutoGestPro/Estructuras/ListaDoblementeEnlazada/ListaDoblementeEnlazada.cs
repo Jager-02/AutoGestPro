@@ -139,6 +139,24 @@ namespace AutoGestPro.Estructuras.ListaDoblementeEnlazada
             return lista;
         }
 
+        public int GenerarNuevoId()
+        {
+            int max = 0;
+            Node* actual = head;
+            while (actual != null)
+            {
+                if (actual->Id > max)
+                    max = actual->Id;
+                actual = actual->Next;
+            }
+            return max + 1;
+        }
+
+        public Node* ObtenerCabeza()
+        {
+            return head;
+        }
+        
         ~ListaDoblementeEnlazada()
         {
             Node* actual = head;

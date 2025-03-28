@@ -3,6 +3,7 @@ using System;
 using AutoGestPro.Core;
 using AutoGestPro.Entidades;
 using AutoGestPro.Entidades;
+using AutoGestPro.Reportes;
 
 
 namespace AutoGestPro.Interfaces
@@ -73,12 +74,26 @@ namespace AutoGestPro.Interfaces
             Button btnReportes = new Button("📊 Generar Reportes");
             btnReportes.Clicked += (s, e) =>
             {
-                MessageDialog msg = new MessageDialog(this, DialogFlags.Modal, MessageType.Info, ButtonsType.Ok,
-                    "👉 Aquí se generarán archivos .dot y reportes JSON.");
-                msg.Run();
-                msg.Destroy();
+                try
+                {
+                    GenerarReporteUsuarios.Generar(sistema);
+                    GenerarReporteVehiculos.Generar(sistema);
+                    GenerarReporteRepuestos.Generar(sistema.RepuestosAVL);
+                    GenerarReporteServicios.Generar(sistema.Servicios);
+                    GenerarReporteFacturas.Generar(sistema.Facturas);
 
-                // new ReportesWindow(sistema);
+                    MessageDialog msg = new MessageDialog(this, DialogFlags.Modal, MessageType.Info, ButtonsType.Ok,
+                        "✅ Los reportes visuales de usuarios y vehículos fueron generados correctamente en la carpeta /Reportes.");
+                    msg.Run();
+                    msg.Destroy();
+                }
+                catch (Exception ex)
+                {
+                    MessageDialog msg = new MessageDialog(this, DialogFlags.Modal, MessageType.Error, ButtonsType.Ok,
+                        $"❌ Error al generar los reportes: {ex.Message}");
+                    msg.Run();
+                    msg.Destroy();
+                }
             };
 
             Button btnSalir = new Button("🚪 Salir");

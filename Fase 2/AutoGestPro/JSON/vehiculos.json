@@ -1,17 +1,51 @@
 [
-    {
-      "Id": 1,
-      "IdUsuario": 1,
-      "Marca": "Toyota",
-      "Modelo": 2015,
-      "Placa": "T123ABC"
-    },
-    {
-      "Id": 2,
-      "IdUsuario": 2,
-      "Marca": "Honda",
-      "Modelo": 2018,
-      "Placa": "H456XYZ"
-    }
-  ]
-  
+  {
+    "Id": 1,
+    "IdUsuario": 1,
+    "Marca": "Toyota",
+    "Modelo": 2015,
+    "Placa": "T123ABC"
+  },
+  {
+    "Id": 2,
+    "IdUsuario": 2,
+    "Marca": "Honda",
+    "Modelo": 2018,
+    "Placa": "H456XYZ"
+  },
+  {
+    "Id": 3,
+    "IdUsuario": 3,
+    "Marca": "Ford",
+    "Modelo": 2017,
+    "Placa": "F789DFG"
+  },
+  {
+    "Id": 4,
+    "IdUsuario": 4,
+    "Marca": "Mazda",
+    "Modelo": 2020,
+    "Placa": "M012JKL"
+  },
+  {
+    "Id": 5,
+    "IdUsuario": 5,
+    "Marca": "Nissan",
+    "Modelo": 2016,
+    "Placa": "N345QWE"
+  },
+  {
+    "Id": 6,
+    "IdUsuario": 2,
+    "Marca": "Kia",
+    "Modelo": 2019,
+    "Placa": "K678RTY"
+  },
+  {
+    "Id": 7,
+    "IdUsuario": 3,
+    "Marca": "Hyundai",
+    "Modelo": 2021,
+    "Placa": "H901UIO"
+  }
+]

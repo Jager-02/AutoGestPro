@@ -149,8 +149,11 @@ namespace AutoGestPro.Estructuras
             if (nodo == null) return;
 
             string nodeId = "N" + nodo.GetHashCode();
-            string label = string.Join(" | ", nodo.Keys.ConvertAll(k => $"ID:{k.Id}"));
-            writer.WriteLine($"{nodeId} [label=\"{label}\"];");
+            
+            // Formato extendido para cada factura
+            string label = string.Join(" | ", nodo.Keys.ConvertAll(k => $"ID:{k.Id}\\nServicio:{k.IdServicio}\\nTotal:Q{k.Total}"));
+            
+            writer.WriteLine($"{nodeId} [label=\"{label}\", shape=record, style=filled, fillcolor=lightblue];");
 
             for (int i = 0; i < nodo.Children.Count; i++)
             {
@@ -203,6 +206,30 @@ namespace AutoGestPro.Estructuras
         public List<Factura> ListarTodo()
         {
             return ObtenerTodas();
+        }
+
+        public void Eliminar(int id)
+        {
+            EliminarRecursivo(root, id);
+        }
+
+        private void EliminarRecursivo(BTreeNode nodo, int id)
+        {
+            if (nodo == null) return;
+
+            // Buscar y eliminar si la factura está en el nodo actual
+            for (int i = 0; i < nodo.Keys.Count; i++)
+            {
+                if (nodo.Keys[i].Id == id)
+                {
+                    nodo.Keys.RemoveAt(i);
+                    return;
+                }
+            }
+
+            // Buscar en los hijos si no se encuentra en el nodo actual
+            foreach (var child in nodo.Children)
+                EliminarRecursivo(child, id);
         }
     }
 }
