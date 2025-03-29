@@ -1,62 +1,122 @@
 [
   {
-    "Id": 1,
-    "Nombre": "Filtro de Aceite",
-    "Detalles": "Filtro para motor 1.8L",
-    "Costo": 75.50
+      "ID": 1,
+      "Repuesto": "Filtro de aceite",
+      "Detalles": "Filtra impurezas del aceite del motor.",
+      "Costo": 25.50
   },
   {
-    "Id": 2,
-    "Nombre": "Bujía NGK",
-    "Detalles": "Compatible con motor VTEC",
-    "Costo": 45.00
+      "ID": 2,
+      "Repuesto": "Bujías",
+      "Detalles": "Enciende la mezcla de aire y combustible.",
+      "Costo": 15.75
   },
   {
-    "Id": 3,
-    "Nombre": "Pastillas de Freno",
-    "Detalles": "Delanteras para Toyota Corolla",
-    "Costo": 120.00
+      "ID": 3,
+      "Repuesto": "Pastillas de freno",
+      "Detalles": "Frenan las ruedas al presionar el disco.",
+      "Costo": 45.00
   },
   {
-    "Id": 4,
-    "Nombre": "Radiador de Aluminio",
-    "Detalles": "Con doble ventilador",
-    "Costo": 560.00
+      "ID": 4,
+      "Repuesto": "Batería",
+      "Detalles": "Provee energía eléctrica al vehículo.",
+      "Costo": 120.00
   },
   {
-    "Id": 5,
-    "Nombre": "Aceite Sintético 5W-30",
-    "Detalles": "Envase de 4L",
-    "Costo": 210.00
+      "ID": 5,
+      "Repuesto": "Alternador",
+      "Detalles": "Genera electricidad para cargar la batería.",
+      "Costo": 180.50
   },
   {
-    "Id": 6,
-    "Nombre": "Amortiguador Trasero",
-    "Detalles": "Para SUV 4x4",
-    "Costo": 340.75
+      "ID": 6,
+      "Repuesto": "Radiador",
+      "Detalles": "Enfría el motor con líquido refrigerante.",
+      "Costo": 95.25
   },
   {
-    "Id": 7,
-    "Nombre": "Lámpara LED",
-    "Detalles": "Para faro delantero H7",
-    "Costo": 89.99
+      "ID": 7,
+      "Repuesto": "Correa de distribución",
+      "Detalles": "Sincroniza el movimiento de las válvulas.",
+      "Costo": 35.80
   },
   {
-    "Id": 8,
-    "Nombre": "Batería 12V 65Ah",
-    "Detalles": "Libre de mantenimiento",
-    "Costo": 690.00
+      "ID": 8,
+      "Repuesto": "Amortiguadores",
+      "Detalles": "Absorben impactos en la suspensión.",
+      "Costo": 60.00
   },
   {
-    "Id": 9,
-    "Nombre": "Sensor de Oxígeno",
-    "Detalles": "Para Honda Civic 2012",
-    "Costo": 155.00
+      "ID": 9,
+      "Repuesto": "Filtro de aire",
+      "Detalles": "Limpia el aire que entra al motor.",
+      "Costo": 20.30
   },
   {
-    "Id": 10,
-    "Nombre": "Filtro de Aire",
-    "Detalles": "Para Chevrolet Aveo",
-    "Costo": 60.00
+      "ID": 10,
+      "Repuesto": "Bomba de agua",
+      "Detalles": "Circula el refrigerante por el motor.",
+      "Costo": 55.90
+  },
+  {
+      "ID": 11,
+      "Repuesto": "Discos de freno",
+      "Detalles": "Superficie para las pastillas de freno.",
+      "Costo": 70.40
+  },
+  {
+      "ID": 12,
+      "Repuesto": "Aceite de motor",
+      "Detalles": "Lubrica y protege el motor.",
+      "Costo": 40.00
+  },
+  {
+      "ID": 13,
+      "Repuesto": "Termostato",
+      "Detalles": "Regula la temperatura del motor.",
+      "Costo": 22.15
+  },
+  {
+      "ID": 14,
+      "Repuesto": "Sensor de oxígeno",
+      "Detalles": "Mide niveles de oxígeno en escape.",
+      "Costo": 65.70
+  },
+  {
+      "ID": 15,
+      "Repuesto": "Llantas",
+      "Detalles": "Proveen tracción y soporte al vehículo.",
+      "Costo": 110.00
+  },
+  {
+      "ID": 16,
+      "Repuesto": "Embrague",
+      "Detalles": "Conecta y desconecta el motor de la transmisión.",
+      "Costo": 150.25
+  },
+  {
+      "ID": 17,
+      "Repuesto": "Faros delanteros",
+      "Detalles": "Iluminan el camino en la oscuridad.",
+      "Costo": 85.60
+  },
+  {
+      "ID": 18,
+      "Repuesto": "Filtro de combustible",
+      "Detalles": "Elimina impurezas del combustible.",
+      "Costo": 18.90
+  },
+  {
+      "ID": 19,
+      "Repuesto": "Bobina de encendido",
+      "Detalles": "Genera voltaje para las bujías.",
+      "Costo": 45.30
+  },
+  {
+      "ID": 20,
+      "Repuesto": "Escobillas limpiaparabrisas",
+      "Detalles": "Limpian el parabrisas de agua y suciedad.",
+      "Costo": 12.50
   }
 ]

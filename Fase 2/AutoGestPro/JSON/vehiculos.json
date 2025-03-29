@@ -1,51 +1,142 @@
 [
   {
-    "Id": 1,
-    "IdUsuario": 1,
-    "Marca": "Toyota",
-    "Modelo": 2015,
-    "Placa": "T123ABC"
+      "ID": 1,
+      "IDUsuario": 1,
+      "Marca": "Mercedes-Benz CLA 250",
+      "Modelo": 2018,
+      "Placa": "ABC1D2E"
   },
   {
-    "Id": 2,
-    "IdUsuario": 2,
-    "Marca": "Honda",
-    "Modelo": 2018,
-    "Placa": "H456XYZ"
+      "ID": 2,
+      "IDUsuario": 1,
+      "Marca": "Mercedes-Benz CLA 200",
+      "Modelo": 2020,
+      "Placa": "FGH3I4J"
   },
   {
-    "Id": 3,
-    "IdUsuario": 3,
-    "Marca": "Ford",
-    "Modelo": 2017,
-    "Placa": "F789DFG"
+      "ID": 3,
+      "IDUsuario": 2,
+      "Marca": "Mercedes-Benz CLA 180",
+      "Modelo": 2017,
+      "Placa": "KLM5N6O"
   },
   {
-    "Id": 4,
-    "IdUsuario": 4,
-    "Marca": "Mazda",
-    "Modelo": 2020,
-    "Placa": "M012JKL"
+      "ID": 4,
+      "IDUsuario": 2,
+      "Marca": "Mercedes-Benz CLA 250",
+      "Modelo": 2019,
+      "Placa": "PQR7S8T"
   },
   {
-    "Id": 5,
-    "IdUsuario": 5,
-    "Marca": "Nissan",
-    "Modelo": 2016,
-    "Placa": "N345QWE"
+      "ID": 5,
+      "IDUsuario": 3,
+      "Marca": "Mercedes-Benz CLA 200",
+      "Modelo": 2016,
+      "Placa": "UVW9X0Y"
   },
   {
-    "Id": 6,
-    "IdUsuario": 2,
-    "Marca": "Kia",
-    "Modelo": 2019,
-    "Placa": "K678RTY"
+      "ID": 6,
+      "IDUsuario": 3,
+      "Marca": "Mercedes-Benz CLA 300",
+      "Modelo": 2021,
+      "Placa": "ZAB1C2D"
   },
   {
-    "Id": 7,
-    "IdUsuario": 3,
-    "Marca": "Hyundai",
-    "Modelo": 2021,
-    "Placa": "H901UIO"
+      "ID": 7,
+      "IDUsuario": 4,
+      "Marca": "Mercedes-Benz CLA 180",
+      "Modelo": 2015,
+      "Placa": "EFG3H4I"
+  },
+  {
+      "ID": 8,
+      "IDUsuario": 4,
+      "Marca": "Mercedes-Benz CLA 250",
+      "Modelo": 2022,
+      "Placa": "JKL5M6N"
+  },
+  {
+      "ID": 9,
+      "IDUsuario": 5,
+      "Marca": "Mercedes-Benz CLA 200",
+      "Modelo": 2019,
+      "Placa": "OPQ7R8S"
+  },
+  {
+      "ID": 10,
+      "IDUsuario": 5,
+      "Marca": "Mercedes-Benz CLA 300",
+      "Modelo": 2020,
+      "Placa": "TUV9W0X"
+  },
+  {
+      "ID": 11,
+      "IDUsuario": 6,
+      "Marca": "Mercedes-Benz CLA 250",
+      "Modelo": 2018,
+      "Placa": "YZA1B2C"
+  },
+  {
+      "ID": 12,
+      "IDUsuario": 6,
+      "Marca": "Mercedes-Benz CLA 200",
+      "Modelo": 2021,
+      "Placa": "DEF3G4H"
+  },
+  {
+      "ID": 13,
+      "IDUsuario": 7,
+      "Marca": "Mercedes-Benz CLA 180",
+      "Modelo": 2017,
+      "Placa": "IJK5L6M"
+  },
+  {
+      "ID": 14,
+      "IDUsuario": 7,
+      "Marca": "Mercedes-Benz CLA 300",
+      "Modelo": 2023,
+      "Placa": "NOP7Q8R"
+  },
+  {
+      "ID": 15,
+      "IDUsuario": 8,
+      "Marca": "Mercedes-Benz CLA 200",
+      "Modelo": 2016,
+      "Placa": "STU9V0W"
+  },
+  {
+      "ID": 16,
+      "IDUsuario": 8,
+      "Marca": "Mercedes-Benz CLA 250",
+      "Modelo": 2019,
+      "Placa": "XYZ1A2B"
+  },
+  {
+      "ID": 17,
+      "IDUsuario": 9,
+      "Marca": "Mercedes-Benz CLA 300",
+      "Modelo": 2020,
+      "Placa": "CDE3F4G"
+  },
+  {
+      "ID": 18,
+      "IDUsuario": 9,
+      "Marca": "Mercedes-Benz CLA 200",
+      "Modelo": 2022,
+      "Placa": "HIJ5K6L"
+  },
+  {
+      "ID": 19,
+      "IDUsuario": 10,
+      "Marca": "Mercedes-Benz CLA 250",
+      "Modelo": 2018,
+      "Placa": "MNO7P8Q"
+  },
+  {
+      "ID": 20,
+      "IDUsuario": 10,
+      "Marca": "Mercedes-Benz CLA 180",
+      "Modelo": 2021,
+      "Placa": "RST9U0V"
   }
 ]

@@ -56,7 +56,7 @@ namespace AutoGestPro.Interfaces
                 sistema.UsuarioActual = usuario.Correo;
                 sistema.Sesiones.Add(new Sesion(sistema.UsuarioActual));
 
-                if (usuario.Correo.Equals("admin", StringComparison.OrdinalIgnoreCase))
+                if (usuario.Correo.Equals("admin@usac.com", StringComparison.OrdinalIgnoreCase))
                 {
                     MessageDialog dialog = new MessageDialog(this,
                         DialogFlags.Modal, MessageType.Info, ButtonsType.Ok,
